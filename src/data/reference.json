@@ -1,0 +1,207 @@
+{
+  "brand": {
+    "name": "Inspire Educational Institutions",
+    "shortName": "Inspire Tuition",
+    "tagline": "Home-Based Tuition Center · East Marredpally",
+    "typeLabel": "Home Tuition Center",
+    "logoUrl": "/assets/aistudio/image_ebb13c8c.png",
+    "logoAlt": "Inspire Educational Institutions official logo — Learn to Lead, Since 2013"
+  },
+  "location": {
+    "addressLine1": "Opposite HMWS Water Tank",
+    "area": "East Marredpally",
+    "city": "Secunderabad",
+    "state": "Telangana",
+    "country": "India",
+    "fullAddress": "Opposite HMWS Water Tank, East Marredpally, Secunderabad, Telangana, India",
+    "coordinates": {
+      "lat": 17.4462971,
+      "lng": 78.5096908
+    },
+    "directionsUrl": "https://www.google.com/maps/place/Inspire+Educational+Institutions+(Tuition+Centre)/@17.4462971,78.5096908,981m/data=!3m2!1e3!4b1!4m6!3m5!1s0x3bcb9b20b2008fe9:0x676112cf2bf261ff!8m2!3d17.4462971!4d78.5096908!16s%2Fg%2F11g10gnyvt",
+    "embedUrl": "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!3m2!1m1!4s7449255939652346367!3m1!1sen!5m1!1sen"
+  },
+  "contact": {
+    "phoneDisplay": "+91 99123 42261",
+    "phoneE164": "+919912342261",
+    "whatsappE164": "",
+    "whatsappPrefillMessage": "Hello Inspire Educational Institutions, I am interested in tuition classes for my child. I would like to know more about the classes and free demo session.",
+    "email": "",
+    "businessHours": "To be confirmed with parent enquiry (Morning & Evening Batches)",
+    "isPhoneConfirmed": true,
+    "isHoursConfirmed": false
+  },
+  "googleProfile": {
+    "reviewsUrl": "https://www.google.com/maps/place//data=!4m4!3m3!1s0x3bcb9b20b2008fe9:0x676112cf2bf261ff!9m1!1b1",
+    "verifiedRating": 4.9,
+    "verifiedReviewCount": 123,
+    "verifiedRatingCheckedOn": "2026-11-23",
+    "fallbackTrustLabel": "Trusted by Local Parents"
+  },
+  "hero": {
+    "headline": "Quality Home Tuition in East Marredpally",
+    "subheadline": "Personal guidance, strong fundamentals, and consistent practice to help your child learn with confidence.",
+    "imageUrl": "/assets/classroom-homepage.jpg",
+    "imageAlt": "Students writing in notebooks in a classroom with bookshelves behind them"
+  },
+  "teacher": {
+    "name": "Lead Educator (Profile Pending Client Details)",
+    "role": "Founder & Primary Mentor · Inspire Educational Institutions",
+    "qualifications": "Academic Qualifications (To Be Updated by Client)",
+    "experienceYears": "Teaching Experience (To Be Updated by Client)",
+    "photoUrl": "/assets/inspire-study-session.jpg",
+    "photoAlt": "Students writing in their notebooks during a small-group tuition session at Inspire",
+    "photoCaption": "Study session at Inspire Educational Institutions",
+    "isSampleStockImage": false,
+    "philosophy": "Every student understands concepts at their own pace when given patient explanation, clear fundamentals, and consistent practice without classroom pressure.",
+    "approachPoints": [
+      "Calm, home-style study environment where students feel comfortable asking doubts freely.",
+      "Step-by-step focus on core fundamentals before moving to exam-level problem solving.",
+      "Regular check-ins with parents so families always stay informed on progress and attendance."
+    ],
+    "isConfirmed": false
+  },
+  "boards": [
+    {
+      "id": "cbse",
+      "name": "CBSE",
+      "fullName": "Central Board of Secondary Education",
+      "confirmed": false
+    },
+    {
+      "id": "icse",
+      "name": "ICSE",
+      "fullName": "Indian Certificate of Secondary Education",
+      "confirmed": false
+    },
+    {
+      "id": "telangana-ssc",
+      "name": "Telangana State Board",
+      "fullName": "Telangana SSC & State Curriculum",
+      "confirmed": false
+    }
+  ],
+  "whyChoose": [
+    {
+      "number": "01.",
+      "title": "Personal Attention",
+      "description": "Focused one-on-one doubt clearing so quieter students are never overlooked in a large crowd.",
+      "iconName": "user-check",
+      "confirmed": false
+    },
+    {
+      "number": "02.",
+      "title": "Small Batch Learning",
+      "description": "Limited seats per session to maintain a calm, distraction-free study atmosphere at home.",
+      "iconName": "users",
+      "confirmed": false
+    },
+    {
+      "number": "03.",
+      "title": "Concept-Based Teaching",
+      "description": "Prioritizing clear understanding over rote memorization so students can tackle unfamiliar exam questions.",
+      "iconName": "lightbulb",
+      "confirmed": false
+    },
+    {
+      "number": "04.",
+      "title": "Regular Practice Tests",
+      "description": "Frequent topic-wise revisions and mock tests to build steady exam temperament and accuracy.",
+      "iconName": "clipboard-check",
+      "confirmed": false
+    },
+    {
+      "number": "05.",
+      "title": "Parent Progress Updates",
+      "description": "Direct communication with parents on homework consistency, test marks, and areas needing support.",
+      "iconName": "message-square",
+      "confirmed": false
+    },
+    {
+      "number": "06.",
+      "title": "Convenient Local Location",
+      "description": "Located opposite the HMWS Water Tank in East Marredpally for a safe, short neighborhood commute.",
+      "iconName": "map-pin",
+      "confirmed": true
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "question": "Is a free demo class available?",
+      "answer": "Yes. Select Call Us to ask about a free demo for your child.",
+      "statusNote": "Confirmed"
+    },
+    {
+      "id": "faq-2",
+      "question": "Which classes are taught?",
+      "answer": "Ask about availability for primary (Classes 1–5), middle (Classes 6–8), or high school (Classes 9–10).",
+      "statusNote": "Please contact us to confirm"
+    },
+    {
+      "id": "faq-3",
+      "question": "Which subjects are available?",
+      "answer": "Ask about mathematics, science, English, or all-subject support for your child’s class.",
+      "statusNote": "Please contact us to confirm"
+    },
+    {
+      "id": "faq-4",
+      "question": "What education boards are supported?",
+      "answer": "Ask about CBSE, ICSE, or Telangana State Board support when you enquire.",
+      "statusNote": "Please contact us to confirm"
+    },
+    {
+      "id": "faq-5",
+      "question": "What are the batch timings?",
+      "answer": "See Batch Timings & Fees for examples, then enquire about availability.",
+      "statusNote": "Please contact us to confirm"
+    },
+    {
+      "id": "faq-6",
+      "question": "How much are the tuition fees?",
+      "answer": "Tuition fees depend on the student’s class level, subjects chosen, and batch format. Please contact us for fee details after booking a free demo enquiry.",
+      "statusNote": "Contact us for fee details"
+    },
+    {
+      "id": "faq-7",
+      "question": "Where is the tuition located?",
+      "answer": "Inspire Educational Institutions is a home-based tuition center located Opposite HMWS Water Tank, East Marredpally, Secunderabad, Telangana, India.",
+      "statusNote": "Confirmed location"
+    },
+    {
+      "id": "faq-8",
+      "question": "Are online classes available?",
+      "answer": "Classes are primarily conducted in person at our East Marredpally home tuition center. Please contact us to confirm if any online or hybrid support is available.",
+      "statusNote": "Please contact us to confirm"
+    },
+    {
+      "id": "faq-9",
+      "question": "How can parents contact the teacher?",
+      "answer": "Parents can call the centre or send an online enquiry through the Contact page.",
+      "statusNote": "Enquiry form active"
+    }
+  ],
+  "formOptions": {
+    "studentClasses": [
+      "Classes 1 – 5 (Primary)",
+      "Classes 6 – 8 (Middle)",
+      "Classes 9 – 10 (High School)",
+      "Classes 11 – 12 / Intermediate",
+      "Other / Custom"
+    ],
+    "subjects": [
+      "All Subjects",
+      "Mathematics",
+      "Science",
+      "English",
+      "Mathematics & Science",
+      "Other"
+    ],
+    "preferredTimes": [
+      "Evening Batch (4:00 PM – 6:30 PM)",
+      "Late Evening (6:30 PM – 8:30 PM)",
+      "Morning Batch (6:30 AM – 8:00 AM)",
+      "Weekend / Flexible"
+    ]
+  }
+}

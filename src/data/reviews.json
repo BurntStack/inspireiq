@@ -1,0 +1,48 @@
+{
+  "rating": 4.9,
+  "count": 123,
+  "checkedOn": "2026-12-06",
+  "source": "https://www.google.com/maps/place//data=!4m4!3m3!1s0x3bcb9b20b2008fe9:0x676112cf2bf261ff!9m1!1b1",
+  "reviews": [
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21kelFWYzBhM1pwWDFCbFJuZzFZa3RPVmpoYVZFRRAB",
+      "author": "Ankit sharma",
+      "authorUrl": "https://www.google.com/maps/contrib/114252474435174585359?hl=en-GB",
+      "rating": 5,
+      "text": "The teaching style is clear, structured, and easy to understand, even for difficult topics.",
+      "isExcerpt": true,
+      "date": "2026-02-19",
+      "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21kelFWYzBhM1pwWDFCbFJuZzFZa3RPVmpoYVZFRRAB!2m1!1s0x0:0x676112cf2bf261ff!3m1!1s2@1:CAIQACodChtycF9oOmdzQVc0a3ZpX1BlRng1YktOVjhaVEE%7C%7C?hl=en-GB"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21OUVgxUkZhVzlXVDNCQ1MzSm5TbUU0YlhaNlVXYxAB",
+      "author": "Abhishek sagar",
+      "authorUrl": "https://www.google.com/maps/contrib/100930947728085604682?hl=en-GB",
+      "rating": 5,
+      "text": "Friendly and reliable place they thought me in simple way that cannot be forgotten",
+      "isExcerpt": true,
+      "date": "2026-05-27",
+      "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21OUVgxUkZhVzlXVDNCQ1MzSm5TbUU0YlhaNlVXYxAB!2m1!1s0x0:0x676112cf2bf261ff!3m1!1s2@1:CAIQACodChtycF9oOmNQX1RFaW9WT3BCS3JnSmE4bXZ6UWc%7C%7C?hl=en-GB"
+    },
+    {
+      "id": "Ci9DQUlRQUNvZENodHljRjlvT21SWlJFWXRkVmxvV2pOMmJXRTBhMlY2TW14SE5rRRAB",
+      "author": "Bhagya Nath",
+      "authorUrl": "https://www.google.com/maps/contrib/115368498101600722772?hl=en-GB",
+      "rating": 5,
+      "text": "My child after joining this tuition he is getting good marks in all subjects",
+      "isExcerpt": true,
+      "date": "2026-02-17",
+      "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sCi9DQUlRQUNvZENodHljRjlvT21SWlJFWXRkVmxvV2pOMmJXRTBhMlY2TW14SE5rRRAB!2m1!1s0x0:0x676112cf2bf261ff!3m1!1s2@1:CAIQACodChtycF9oOmRZREYtdVloWjN2bWE0a2V6MmxHNkE%7C%7C?hl=en-GB"
+    },
+    {
+      "id": "ChZDSUhNMG9nS0VJQ0FnSUNHelp2QlJBEAE",
+      "author": "Mary Sathwika",
+      "authorUrl": "https://www.google.com/maps/contrib/112121794095158635260?hl=en-GB",
+      "rating": 5,
+      "text": "This tuition center provides excellent teaching with caring and knowledgeable staff. The classes are well-organized, and concepts are explained clearly.",
+      "isExcerpt": true,
+      "date": "2026-04-23",
+      "url": "https://www.google.com/maps/reviews/data=!4m8!14m7!1m6!2m5!1sChZDSUhNMG9nS0VJQ0FnSUNHelp2QlJBEAE!2m1!1s0x0:0x676112cf2bf261ff!3m1!1s2@1:CIHM0ogKEICAgICGzZvBRA%7C%7C?hl=en-GB"
+    }
+  ]
+}

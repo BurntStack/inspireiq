@@ -1,0 +1,99 @@
+import React, { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import practiceResources from "../data/study-materials.json";
+import { CTA, Dialog, PageHero, SectionHeading } from "../components/Shared.jsx";
+
+const schoolClasses = ["3", "4", "5", "6", "7", "8", "9", "10", "Inter 1st", "Inter 2nd"];
+const sampleBoard = "Board not specified";
+const subjectNames = ["Mathematics", "Science", "Social Studies", "English", "Hindi", "Telugu", "Physics", "Chemistry", "Biology", "MPC", "BiPC", "CEC", "MEC"];
+const aliases = { Maths: "Mathematics", Social: "Social Studies" };
+
+function practiceClass(item) {
+  const match = item.title.match(/Class (\d+)/);
+  if (!match) return "";
+  return match[1] === "12" ? "Inter 2nd" : match[1];
+}
+
+export default function Materials({ onEnquire, papers = [], contentError = "" }) {
+  const [params, setParams] = useSearchParams();
+  const [preview, setPreview] = useState(null);
+  const uploaded = papers.filter((item) => item.image_url).map((item) => ({
+    id: item.id,
+    title: item.title,
+    description: item.description,
+    board: item.board || sampleBoard,
+    classLevel: item.class_level || "",
+    subject: item.subject || "",
+    type: "Question paper",
+    fileUrl: item.image_url,
+    sample: false,
+  }));
+  const local = practiceResources.map((item) => ({
+    id: item.id,
+    title: item.title,
+    description: item.description,
+    board: sampleBoard,
+    classLevel: practiceClass(item),
+    subject: item.subject,
+    type: item.materialType,
+    fileUrl: item.filePath,
+    sample: true,
+  }));
+  const all = [...uploaded, ...local];
+  const boardOptions = [...new Set(["SSC", "CBSE", "ICSE", sampleBoard, ...all.map((item) => item.board)])];
+  const subjectOptions = [...new Set([...subjectNames, ...all.map((item) => item.subject)])].sort();
+  const typeOptions = [...new Set(all.map((item) => item.type))].sort();
+  const board = boardOptions.includes(params.get("board")) ? params.get("board") : "";
+  const level = schoolClasses.includes(params.get("class")) ? params.get("class") : "";
+  const requestedSubject = aliases[params.get("subject")] || params.get("subject");
+  const subject = subjectOptions.includes(requestedSubject) ? requestedSubject : "";
+  const type = typeOptions.includes(params.get("type")) ? params.get("type") : "";
+  const search = (params.get("search") || "").slice(0, 100);
+  const rows = all.filter((item) =>
+    (!board || item.board === board) &&
+    (!level || item.classLevel === level) &&
+    (!subject || item.subject === subject) &&
+    (!type || item.type === type) &&
+    (!search || `${item.title} ${item.description} ${item.subject} ${item.type}`.toLowerCase().includes(search.trim().toLowerCase())),
+  );
+
+  function choose(key, value) {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next);
+  }
+
+  return <>
+    <PageHero label="Study Materials" title="Study Materials & Question Papers" intro="Browse Inspire practice resources and published question papers. Filter by board, class, subject, or resource type." />
+    <section className="section cream">
+      <div className="wrap">
+        <SectionHeading kicker="LEARN BEYOND THE CLASSROOM" title={<>Find the right <em>practice.</em></>}>Use any filter in any order. Your choices stay in the page link.</SectionHeading>
+        {contentError && <p role="alert" className="material-alert">Published question papers are temporarily unavailable. Local practice resources remain available.</p>}
+        <div className="paper-shortcuts" aria-label="Popular classes">
+          <span>Quick access</span>
+          {["10", "Inter 1st", "Inter 2nd"].map((value) => <button type="button" key={value} aria-pressed={level === value} onClick={() => choose("class", value === level ? "" : value)}>{value === "10" ? "Class 10" : value}</button>)}
+        </div>
+        <div className="paper-picker material-picker">
+          <label>Board<select aria-label="Board" value={board} onChange={(event) => choose("board", event.target.value)}><option value="">All boards</option>{boardOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
+          <label>Class<select aria-label="Class" value={level} onChange={(event) => choose("class", event.target.value)}><option value="">All classes</option>{schoolClasses.map((value) => <option key={value} value={value}>{value.startsWith("Inter") ? value : `Class ${value}`}</option>)}</select></label>
+          <label>Subject<select aria-label="Subject" value={subject} onChange={(event) => choose("subject", event.target.value)}><option value="">All subjects</option>{subjectOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
+          <label>Resource type<select aria-label="Resource type" value={type} onChange={(event) => choose("type", event.target.value)}><option value="">All types</option>{typeOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
+          <label className="material-search">Search<input aria-label="Search" type="search" value={search} maxLength={100} placeholder="Topic or chapter" onChange={(event) => choose("search", event.target.value)} /></label>
+        </div>
+        <div className="material-status"><p role="status">{rows.length} {rows.length === 1 ? "resource" : "resources"} found</p><button type="button" className="textbtn" onClick={() => setParams({})}>Clear filters</button></div>
+        {rows.length ? <div className="resource-grid">
+          {rows.map((item) => <article className="resource-card" key={item.id}>
+            <div className="resource-type"><span aria-hidden="true">▤</span><span>{item.type}</span></div>
+            <div className="tags"><span>{item.classLevel.startsWith("Inter") ? item.classLevel : `Class ${item.classLevel}`}</span><span>{item.subject}</span><span>{item.board}</span></div>
+            <h3>{item.title}</h3><p>{item.description}</p>
+            {item.sample && <small className="material-sample-label">Practice resource · Not an official board paper</small>}
+            <div className="resource-footer"><div className="actions"><button type="button" className="button outline" onClick={() => setPreview(item)}>Preview</button><a className="button orange" href={item.fileUrl} download>Download PDF</a></div></div>
+          </article>)}
+        </div> : <div className="empty-state"><h3>No resources match these filters</h3><p>Try clearing a filter or ask Inspire for a paper matching your class and subject.</p><button type="button" className="button orange" onClick={onEnquire}>Request a paper</button></div>}
+      </div>
+    </section>
+    <CTA onEnquire={onEnquire} />
+    {preview && <Dialog title="PDF preview" className="pdf-dialog" onClose={() => setPreview(null)}><h2>{preview.title}</h2><p>{preview.sample ? "Practice resource · Not an official board paper" : `${preview.board} · ${preview.classLevel} · ${preview.subject}`}</p><iframe src={preview.fileUrl} title={preview.title} /><p>If the preview does not open, <a href={preview.fileUrl} target="_blank" rel="noopener noreferrer">open the PDF</a> or <a href={preview.fileUrl} download>download it</a>.</p></Dialog>}
+  </>;
+}
