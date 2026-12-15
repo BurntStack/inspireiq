@@ -18,13 +18,6 @@ export const navItems = [
 export const whatsapp = "https://wa.me/919912342261";
 export const directions = reference.location.directionsUrl;
 
-function BrandLogo() {
-  return <span className="brand-lockup">
-    <span className="brand-mark" aria-hidden="true">✦</span>
-    <span className="brand-words"><strong>Inspire</strong><small>Education Institutions</small></span>
-  </span>;
-}
-
 export function ExternalLink({ children, ...props }) {
   return (
     <a target="_blank" rel="noopener noreferrer" {...props}>
@@ -62,7 +55,12 @@ export function Header({ onEnquire, latestPaper }) {
           }
         }}
       >
-        <Link className="logo brand-logo" to="/" aria-label="Inspire home"><BrandLogo /></Link>
+        <Link className="logo" to="/" aria-label="Inspire home">
+          <span className="logo-crop">
+            <img className="logo-image logo-image--light" src="/assets/inspire-logo-light.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2094" height="751" />
+            <img className="logo-image logo-image--dark" src="/assets/inspire-logo-dark.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2095" height="751" />
+          </span>
+        </Link>
         <nav
           id="primary-nav"
           aria-label="Primary navigation"
@@ -107,7 +105,9 @@ export function Footer({ onEnquire, showContactControls = true }) {
       <footer>
         <div className="wrap footergrid">
           <div>
-            <Link className="logo footer-logo brand-logo" to="/" aria-label="Inspire home"><BrandLogo /></Link>
+            <Link className="logo footer-logo" to="/" aria-label="Inspire home">
+              <span className="logo-crop"><img src="/assets/inspire-logo-dark.png" alt="Inspire Educational Institutions" width="2095" height="751" /></span>
+            </Link>
             <p>
               Personal attention. Stronger concepts.
               <br />

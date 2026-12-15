@@ -3,31 +3,15 @@
 .site-header .logo-image--dark { display: none; }
 html[data-theme="dark"] .site-header .logo-image--light { display: none; }
 html[data-theme="dark"] .site-header .logo-image--dark { display: block; }
+.logo-crop { display: block; width: 220px; aspect-ratio: 2094 / 610; overflow: hidden; }
+.logo-crop img, .site-header .logo-crop img { display: block; width: 100%; height: auto; max-width: none; }
+.site-header .logo-crop .logo-image--dark { display: none; }
+html[data-theme="dark"] .site-header .logo-crop .logo-image--light { display: none; }
+html[data-theme="dark"] .site-header .logo-crop .logo-image--dark { display: block; }
 .footer-logo { background: transparent; padding: 0; }
-.footer-logo img { width: 210px; height: auto; }
-.brand-logo .brand-lockup { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; line-height: 1; }
-.brand-logo .brand-mark { display: grid; place-items: center; flex: 0 0 auto; width: 43px; height: 43px; border-radius: 12px; background: #fff0e2; color: #e96c0b; font: 900 28px Outfit, sans-serif; }
-.brand-logo .brand-words { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
-.brand-logo .brand-words strong { color: #0a2049; font: 800 29px/.9 Outfit, sans-serif; letter-spacing: -.07em; }
-.brand-logo .brand-words small { margin: 0; color: #304562; font: 800 12px/1.1 "DM Sans", sans-serif; letter-spacing: .01em; text-align: left; }
-.footer-logo .brand-words strong, .footer-logo .brand-words small { color: #fff; }
-html[data-theme="dark"] .site-header .brand-words strong { color: #fff; }
-html[data-theme="dark"] .site-header .brand-words small { color: #dce1e7; }
-html[data-theme="dark"] .site-header .brand-mark { background: #382314; color: #ff9a45; }
-@media (max-width: 1180px) {
-  .site-header .brand-mark { width: 35px; height: 35px; font-size: 23px; }
-  .site-header .brand-words strong { font-size: 25px; }
-  .site-header .brand-words small { font-size: 10px; }
-}
-@media (max-width: 480px) {
-  .site-header .brand-lockup { gap: 5px; }
-  .site-header .brand-mark { width: 31px; height: 31px; font-size: 20px; border-radius: 8px; }
-  .site-header .brand-words strong { font-size: 23px; }
-  .site-header .brand-words small { font-size: 9px; }
-}
+.footer-logo .logo-crop { width: 230px; }
 @media (min-width: 1181px) {
-  .site-header .logo { min-width: 200px; }
-  .site-header .logo img { width: 200px; }
+  .site-header .logo { min-width: 220px; }
 }
 .hero .hero-location-badge {
   display: inline-flex;
@@ -66,30 +50,30 @@ html[data-theme="dark"] .hero .hero-location-badge { color: #fff3e8; }
 @media (max-width: 1180px) and (min-width: 801px) {
   .site-header { gap: 11px; }
   .site-header nav { gap: 11px; }
-  .site-header .logo { min-width: 155px; }
-  .site-header .logo img { width: 155px; }
+  .site-header .logo { min-width: 170px; }
+  .site-header .logo-crop { width: 170px; }
   .site-header .navcta { padding-inline: 12px; }
 }
 @media (max-width: 900px) and (min-width: 801px) {
   .site-header { padding-inline: 14px; gap: 9px; }
   .site-header nav { gap: 7px; }
   .site-header nav a { font-size: .72rem; }
-  .site-header .logo { min-width: 140px; }
-  .site-header .logo img { width: 140px; }
+  .site-header .logo { min-width: 154px; }
+  .site-header .logo-crop { width: 154px; }
   .site-header .navcta { display: none; }
 }
 @media (max-width: 800px) {
-  .site-header .logo { min-width: 180px; }
-  .site-header .logo img { width: 180px; }
+  .site-header .logo { min-width: 198px; }
+  .site-header .logo-crop { width: 198px; }
 }
 @media (max-width: 480px) {
-  .site-header .logo { min-width: 150px; }
-  .site-header .logo img { width: 150px; }
+  .site-header .logo { min-width: 165px; }
+  .site-header .logo-crop { width: 165px; }
 }
 @media (max-width: 390px) {
   .site-header { gap: 8px; padding-inline: 14px; }
-  .site-header .logo { min-width: 135px; }
-  .site-header .logo img { width: 135px; }
+  .site-header .logo { min-width: 149px; }
+  .site-header .logo-crop { width: 149px; }
 }
 
 html[data-theme="dark"] {
