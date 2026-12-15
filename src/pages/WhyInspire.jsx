@@ -43,6 +43,21 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
           </figure>
         </div>
       </section>
+      <section className="section cream" id="why-us">
+        <div className="wrap">
+          <SectionHeading kicker="WHY CHOOSE INSPIRE" title={<>Personal attention.<br /><em>Steady progress.</em></>}>
+            A calm learning environment, clear explanations, and consistent practice support every stage of the learning journey.
+          </SectionHeading>
+          <div className="features">
+            {reference.whyChoose.map((item, index) => <article key={item.title} id={[
+              "personal-attention", "learning-environment", "subject-wise-teaching", "chapter-tests", "practice", "exam-preparation",
+            ][index]}>
+              <i aria-hidden="true">{["◉", "◇", "✦", "▤", "◎", "⌖"][index]}</i>
+              <h3>{item.title}</h3><p>{item.description}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
       <section className="section">
         <div className="wrap">
           <div className="split">
@@ -60,21 +75,6 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
               </ul>
               <button className="button orange" onClick={onEnquire}>Meet us at a demo</button>
             </div>
-          </div>
-        </div>
-      </section>
-      <section className="section cream" id="why-us">
-        <div className="wrap">
-          <SectionHeading kicker="WHY CHOOSE INSPIRE" title={<>Personal attention.<br /><em>Steady progress.</em></>}>
-            A calm learning environment, clear explanations, and consistent practice support every stage of the learning journey.
-          </SectionHeading>
-          <div className="features">
-            {reference.whyChoose.map((item, index) => <article key={item.title} id={[
-              "personal-attention", "learning-environment", "subject-wise-teaching", "chapter-tests", "practice", "exam-preparation",
-            ][index]}>
-              <i aria-hidden="true">{["◉", "◇", "✦", "▤", "◎", "⌖"][index]}</i>
-              <h3>{item.title}</h3><p>{item.description}</p>
-            </article>)}
           </div>
         </div>
       </section>
@@ -140,7 +140,7 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
           </>}
         </div>
       </section>
-      <FAQ extraFaqs={faqs} />
+      <FAQ page="/why-inspire" extraFaqs={faqs} />
       <CTA onEnquire={onEnquire} />
     </>
   );

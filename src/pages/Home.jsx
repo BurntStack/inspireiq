@@ -6,7 +6,8 @@ import { CTA } from "../components/Shared.jsx";
 import { GallerySection } from "./Gallery.jsx";
 import { ResultsSection, ContactDetails } from "./ContentPages.jsx";
 import { batchSchedule, weeklySubjectSchedule } from "../data/schedule.js";
-export default function Home({ onEnquire, results, reviews, heroImage, heroMobileImage, highlights = [], gallery = [] }) {
+import { faqsForPage } from "../lib/faqs.js";
+export default function Home({ onEnquire, results, reviews, heroImage, heroMobileImage, highlights = [], gallery = [], faqs = [] }) {
   return (
     <>
       <section
@@ -19,8 +20,10 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
       >
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <div className="eyebrow">
-              {"✦ HOME-BASED TUITION · EAST MARREDPALLY"}
+            <div className="eyebrow hero-location-badge">
+              <span className="hero-location-spark" aria-hidden="true">✦</span>
+              <span>HOME-BASED TUITION</span>
+              <span className="hero-location-name">EAST MARREDPALLY</span>
             </div>
             <h1>
               {"Every great future begins with "}
@@ -237,7 +240,7 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
                     decoding="async"
                   />
                 </div>
-                <strong>{"Telangana SSC"}</strong>
+                <strong>{"SSC"}</strong>
                 <span>{"State board"}</span>
               </div>
               <div className="board-tile">
@@ -380,54 +383,10 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
             <p>{"Everything you need before getting in touch."}</p>
           </div>
           <div className="">
-            <details>
-              <summary>{"Which classes can enquire?"}</summary>
-              <p>
-                {
-                  "Classes 3–10 and Intermediate (MPC, BiPC, MEC, CEC) are covered. Contact Inspire to discuss the right subject plan."
-                }
-              </p>
-            </details>
-            <details>
-              <summary>{"Which boards are covered?"}</summary>
-              <p>
-                {
-                  "The programmes shown include CBSE, ICSE, Telangana SSC, Cambridge and IB. Contact Inspire for class details."
-                }
-              </p>
-            </details>
-            <details>
-              <summary>{"Where are classes held?"}</summary>
-              <p>
-                {
-                  "At the home-based tuition centre in East Marredpally, opposite the HMWS Water Tank, near Shenoy Hospital."
-                }
-              </p>
-            </details>
-            <details>
-              <summary>{"Can I ask for a demo?"}</summary>
-              <p>
-                {
-                  "Yes. Ask Inspire about a demo class and the available time."
-                }
-              </p>
-            </details>
-            <details>
-              <summary>{"What are the fees?"}</summary>
-              <p>
-                {
-                  "Fees depend on the class, subjects and batch. Contact Inspire for current details."
-                }
-              </p>
-            </details>
-            <details>
-              <summary>{"Do you offer online or home visits?"}</summary>
-              <p>
-                {
-                  "The shared brief describes students coming to the tutor's home. Other formats are not confirmed."
-                }
-              </p>
-            </details>
+            {faqsForPage("/", faqs).map((item) => <details key={item.id}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>)}
           </div>
         </div>
       </section>

@@ -1,10 +1,10 @@
 import React, { useEffect } from "react";
 import { CTA, FAQ, PageHero } from "../components/Shared.jsx";
-import reference from "../data/reference.json";
+import { faqsForPage } from "../lib/faqs.js";
 
 export default function Faq({ onEnquire, faqs = [] }) {
   useEffect(() => {
-    const questions = [...faqs.map((row) => ({ question: row.title, answer: row.description })), ...reference.faqs];
+    const questions = faqsForPage("/faq", faqs);
     const script = document.createElement("script");
     script.type = "application/ld+json";
     script.textContent = JSON.stringify({

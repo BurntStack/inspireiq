@@ -51,50 +51,6 @@
 .admin-page .admin-login p,
 .admin-page .admin-list article p { color: var(--admin-muted); }
 
-.admin-page .admin-theme-control {
-  display: grid;
-  gap: 7px;
-  min-width: 208px;
-  color: var(--admin-ink);
-  font-size: .8rem;
-  font-weight: 800;
-}
-.admin-page .admin-theme-control small {
-  color: var(--admin-muted);
-  font-size: .75rem;
-  font-weight: 500;
-}
-.admin-page .admin-theme-options {
-  display: flex;
-  gap: 4px;
-  padding: 4px;
-  border: 1px solid var(--admin-border);
-  border-radius: 11px;
-  background: var(--admin-surface);
-  box-shadow: 0 5px 18px #0a20490d;
-}
-.admin-page .admin-theme-options button {
-  flex: 1;
-  border: 0;
-  border-radius: 7px;
-  padding: 8px 10px;
-  color: var(--admin-muted);
-  background: transparent;
-  font-size: .8rem;
-  font-weight: 800;
-}
-.admin-page .admin-theme-options button:hover { color: var(--admin-ink); background: var(--admin-soft); }
-.admin-page .admin-theme-options button[aria-pressed="true"] {
-  color: #fff;
-  background: #0a2049;
-  box-shadow: 0 3px 9px #0a204933;
-}
-.admin-page[data-theme="dark"] .admin-theme-options button[aria-pressed="true"] {
-  color: #081936;
-  background: var(--admin-accent);
-  box-shadow: 0 3px 12px #f5822040;
-}
-.admin-page .admin-theme-options button:focus-visible,
 .admin-page .admin-tabs button:focus-visible,
 .admin-page .admin-lead-actions button:focus-visible {
   outline: 3px solid var(--admin-accent);
@@ -107,8 +63,6 @@
   text-align: center;
   gap: 20px;
 }
-.admin-page--guest .admin-theme-control { justify-items: center; }
-.admin-page--guest .admin-theme-options { width: 208px; }
 .admin-page .admin-login {
   border: 1px solid var(--admin-border);
   background: var(--admin-surface);
@@ -190,7 +144,7 @@
   border-color: var(--admin-accent);
   box-shadow: var(--admin-shadow), 0 0 0 1px #f5822038;
 }
-.admin-page .admin-tabs { border-bottom-color: var(--admin-border); }
+.admin-page .admin-tabs { border-bottom-color: var(--admin-border); flex-wrap: wrap; }
 .admin-page .admin-tabs button { color: var(--admin-muted); }
 .admin-page .admin-tabs button:hover { color: var(--admin-ink); background: var(--admin-soft); }
 .admin-page .admin-tabs button[aria-pressed="true"] {
@@ -214,8 +168,51 @@
 }
 
 @media (max-width: 540px) {
-  .admin-page .admin-theme-control { width: 100%; }
-  .admin-page .admin-theme-options { width: 100%; }
-  .admin-page--guest .admin-theme-control { width: min(100%, 240px); }
   .admin-page .admin-stats > div { padding: 18px 20px; }
+}
+
+.admin-page-editor,
+.admin-faq-editor { margin-top: 28px; }
+.admin-page-edit-grid,
+.admin-faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .9fr); gap: 24px; align-items: start; }
+.admin-page-preview,
+.admin-page-edit-form,
+.admin-page-block-form,
+.admin-faq-grid > .enquiry-form,
+.admin-faq-grid > div > .enquiry-form {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--admin-border);
+  border-radius: 14px;
+  background: var(--admin-surface);
+}
+.admin-page-preview label,
+.admin-faq-page { display: block; color: var(--admin-ink); font-weight: 800; }
+.admin-page-preview select,
+.admin-faq-page select { display: block; width: 100%; min-height: 44px; margin-top: 7px; padding: 8px 12px; border: 1px solid var(--admin-border); border-radius: 8px; background: var(--admin-surface); color: var(--admin-ink); }
+.admin-page-preview iframe { display: block; width: 100%; height: min(72vh, 780px); margin-top: 15px; border: 1px solid var(--admin-border); border-radius: 10px; background: white; pointer-events: none; }
+.admin-page-edit-form textarea,
+.admin-page-block-form textarea,
+.admin-faq-grid textarea { min-height: 110px; }
+.admin-page-block-form { margin-top: 20px; }
+.admin-page-block-form h3 { margin-top: 0; color: var(--admin-ink); }
+.admin-section-visibility { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px; border: 1px solid var(--admin-border); border-radius: 10px; background: var(--admin-soft); }
+.admin-section-visibility strong { color: var(--admin-ink); }
+.admin-added-blocks article { border-top: 1px solid var(--admin-border); padding: 12px 0; }
+.admin-added-blocks article p { color: var(--admin-muted); }
+.page-edit-added { grid-column: 1 / -1; max-width: 760px; white-space: pre-wrap; }
+main section[data-page-edit-hidden="true"],
+main img[data-page-edit-hidden="true"] { display: none !important; }
+.admin-current-photo { max-height: 220px; width: 100%; object-fit: contain; margin: 8px 0; border-radius: 8px; background: var(--admin-soft); }
+.admin-edited-note { color: var(--admin-accent); font-weight: 800; }
+.admin-faq-page { max-width: 350px; margin-bottom: 20px; }
+.admin-faq-grid h3 { margin-top: 0; color: var(--admin-ink); }
+.admin-faq-added { margin-top: 24px; }
+.admin-faq-added article { padding: 16px 0; border-top: 1px solid var(--admin-border); }
+.admin-faq-added article p { color: var(--admin-muted); }
+.admin-faq-added .actions { margin-top: 10px; }
+@media (max-width: 900px) {
+  .admin-page-edit-grid,
+  .admin-faq-grid { grid-template-columns: 1fr; }
+  .admin-page-preview iframe { height: 480px; }
 }

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import reference from "../data/reference.json";
+import { faqsForPage } from "../lib/faqs.js";
 import { supabase } from "../lib/supabase.js";
 import { formatIndianMobile, preferredTimes, studentClasses, subjects, weeklySubjectOptions, validateEnquiry } from "../lib/validation.js";
 
@@ -25,34 +26,7 @@ export function ExternalLink({ children, ...props }) {
   );
 }
 
-function ThemeSwitcher({ theme }) {
-  const next = theme.active === "dark" ? "light" : "dark";
-  return (
-    <div className="site-theme-switcher" role="group" aria-label="Site appearance">
-      <button
-        type="button"
-        className="site-theme-mode"
-        aria-label={`Switch to ${next} mode`}
-        title={`Switch to ${next} mode`}
-        onClick={() => theme.choose(next)}
-      >
-        <span aria-hidden="true">{theme.active === "dark" ? "☾" : "☀"}</span>
-        {theme.active === "dark" ? "Dark" : "Light"}
-      </button>
-      <button
-        type="button"
-        className="site-theme-auto"
-        aria-pressed={theme.preference === "auto"}
-        title="Follow device appearance"
-        onClick={() => theme.choose("auto")}
-      >
-        Auto
-      </button>
-    </div>
-  );
-}
-
-export function Header({ onEnquire, theme, latestPaper }) {
+export function Header({ onEnquire, latestPaper }) {
   const [open, setOpen] = useState(false);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   const location = useLocation();
@@ -117,7 +91,6 @@ export function Header({ onEnquire, theme, latestPaper }) {
             Enquire
           </button>
         </nav>
-        <ThemeSwitcher theme={theme} />
         <button className="navcta" onClick={onEnquire}>
           Enquire
         </button>
@@ -543,11 +516,8 @@ function FAQItem({ item }) {
   );
 }
 
-export function FAQ({ items = reference.faqs, extraFaqs = [] }) {
-  const allItems = [
-    ...[...extraFaqs].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)).map((row) => ({ id: row.id, question: row.title, answer: row.description })),
-    ...items,
-  ];
+export function FAQ({ page = "/faq", extraFaqs = [] }) {
+  const allItems = faqsForPage(page, extraFaqs);
   return (
     <section className="section cream" id="faq">
       <div className="wrap split faq">

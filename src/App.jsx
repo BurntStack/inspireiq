@@ -16,6 +16,7 @@ import Gallery from "./pages/Gallery.jsx";
 import WhyInspire from "./pages/WhyInspire.jsx";
 import { useContent } from "./useContent.js";
 import { useTheme } from "./useTheme.js";
+import { PageEditsEffect, usePageEdits } from "./usePageEdits.js";
 
 const Admin = lazy(() => import("./components/Admin.jsx"));
 
@@ -104,6 +105,7 @@ export default function App() {
   const [enquiry, setEnquiry] = useState(null);
   const location = useLocation();
   const content = useContent();
+  const pageEdits = usePageEdits();
   const theme = useTheme();
   const onEnquire = (initial = {}) =>
     setEnquiry(initial?.subject ? { subject: initial.subject } : {});
@@ -114,7 +116,7 @@ export default function App() {
   const latestPaper = content.rows.find((row) => row.kind === "paper");
   const faqs = content.rows.filter((row) => row.kind === "faq");
   useEffect(() => {
-    if (location.pathname === "/admin") return;
+    if (location.pathname === "/admin" || new URLSearchParams(location.search).has("admin-preview")) return;
     let seen = false;
     try {
       seen = sessionStorage.getItem("inspire_popup_seen") === "yes";
@@ -133,10 +135,10 @@ export default function App() {
       }
     }, 3000);
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
   return (
     <>
-      <Header onEnquire={onEnquire} theme={theme} latestPaper={latestPaper} />
+      <Header onEnquire={onEnquire} latestPaper={latestPaper} />
       <RouteEffects />
       <main id="main-content" tabIndex={-1}>
         <Routes>
@@ -151,12 +153,13 @@ export default function App() {
                 heroMobileImage={heroMobileImage}
                 highlights={content.rows.filter((row) => row.kind === "highlight")}
                 gallery={content.rows.filter((row) => row.kind === "gallery")}
+                faqs={faqs}
               />
             }
           />
           <Route path="/about" element={<Navigate replace to="/why-inspire" />} />
           <Route path="/why-inspire" element={<WhyInspire onEnquire={onEnquire} content={content.rows} faqs={faqs} />} />
-          <Route path="/classes" element={<Classes onEnquire={onEnquire} />} />
+          <Route path="/classes" element={<Classes onEnquire={onEnquire} faqs={faqs} />} />
           <Route
             path="/study-materials"
             element={<Materials onEnquire={onEnquire} papers={content.rows.filter((row) => row.kind === "paper")} contentError={content.error} />}
@@ -180,12 +183,12 @@ export default function App() {
             }
           />
           <Route path="/gallery" element={<Gallery extraPhotos={content.rows.filter((row) => row.kind === "gallery")} />} />
-          <Route path="/contact" element={<Contact onEnquire={onEnquire} />} />
+          <Route path="/contact" element={<Contact onEnquire={onEnquire} faqs={faqs} />} />
           <Route
             path="/faq"
             element={<Faq onEnquire={onEnquire} faqs={faqs} />}
           />
-          <Route path="/admin" element={<Suspense fallback={<p className="wrap" role="status">Loading admin panel…</p>}><Admin content={content} theme={theme} /></Suspense>} />
+          <Route path="/admin" element={<Suspense fallback={<p className="wrap" role="status">Loading admin panel…</p>}><Admin content={content} pageEdits={pageEdits} theme={theme} /></Suspense>} />
           {[
             "index",
             "about",
@@ -217,6 +220,7 @@ export default function App() {
             }
           />
         </Routes>
+        <PageEditsEffect edits={pageEdits.edits} />
         {content.error && location.pathname !== "/admin" && (
           <p className="wrap content-error" role="status">
             {content.error}

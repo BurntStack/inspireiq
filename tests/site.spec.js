@@ -26,7 +26,7 @@ for (const width of [1440, 390]) {
     for (const route of routes) {
       await page.goto(route);
       await expect(page.locator("main h1")).toHaveCount(1);
-      await expect(page.locator(".site-header .logo img")).toBeVisible();
+      await expect(page.locator(".site-header .logo img:visible")).toBeVisible();
       if (width < 801)
         await page
           .getByRole("button", { name: "Open navigation menu" })
@@ -47,6 +47,19 @@ for (const width of [1440, 390]) {
     expect(errors).toEqual([]);
   });
 }
+
+test("appearance follows the device setting without visible theme controls", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("inspire_theme", "light"));
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator(".site-header .logo-image--dark")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^(auto|dark|light)$/i })).toHaveCount(0);
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator(".site-header .logo-image--light")).toBeVisible();
+});
 
 test("navigation works client-side, supports history and legacy HTML links", async ({
   page,
@@ -73,7 +86,7 @@ test("navigation works client-side, supports history and legacy HTML links", asy
   ).toBeVisible();
   await page.goto("/classes.html#schedule");
   await expect(page).toHaveURL(/\/classes#schedule$/);
-  await expect(page.getByRole("table")).toBeVisible();
+  await expect(page.getByRole("table", { name: "Batch timings" })).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Tuition Classes" }),
@@ -114,23 +127,24 @@ test("admin has a separate login page without project key fields", async ({ page
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   expect(await page.locator(".site-header").evaluate((header) => getComputedStyle(header).backgroundColor)).toBe("rgb(17, 18, 20)");
   await page.screenshot({ path: "test-results/admin-dark-desktop.png", fullPage: true });
-  await page.getByRole("button", { name: "Light", exact: true }).click();
+  await page.emulateMedia({ colorScheme: "light" });
   await expect(panel).toHaveAttribute("data-theme", "light");
   expect(await page.locator(".site-header").evaluate((header) => getComputedStyle(header).backgroundColor)).toBe("rgb(255, 255, 255)");
   await page.reload();
   await expect(panel).toHaveAttribute("data-theme", "light");
-  await page.locator(".admin-theme-options").getByRole("button", { name: "Auto", exact: true }).click();
+  await page.emulateMedia({ colorScheme: "dark" });
   await expect(panel).toHaveAttribute("data-theme", "dark");
   await page.emulateMedia({ colorScheme: "light" });
   await expect(panel).toHaveAttribute("data-theme", "light");
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await page.screenshot({ path: "test-results/admin-light-mobile.png", fullPage: true });
-  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(panel).toHaveAttribute("data-theme", "dark");
   await page.screenshot({ path: "test-results/admin-dark-mobile.png", fullPage: true });
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   expect(await page.getByRole("navigation", { name: "Primary navigation" }).evaluate((nav) => getComputedStyle(nav).backgroundColor)).toBe("rgb(17, 18, 20)");
-  await page.getByRole("link", { name: "Inspire home" }).click();
+  await page.getByRole("banner").getByRole("link", { name: "Inspire home" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
@@ -189,7 +203,7 @@ test("authorized admin can review captured leads and switch to content", async (
   await page.setViewportSize({ width: 390, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await page.screenshot({ path: "test-results/admin-dashboard-mobile.png", fullPage: true });
-  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await page.emulateMedia({ colorScheme: "dark" });
   await expect(page.locator(".admin-page")).toHaveAttribute("data-theme", "dark");
   await page.screenshot({ path: "test-results/admin-dashboard-mobile-dark.png", fullPage: true });
   await page.getByRole("button", { name: "Website content" }).click();

@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { formatIndianMobile, normalizeIndianMobile, validateContentDraft } from "../lib/validation.js";
+import PageEditor from "./PageEditor.jsx";
+import FaqEditor from "./FaqEditor.jsx";
 
 const emptyDraft = {
   id: null,
@@ -26,7 +28,6 @@ const labels = {
   hero_mobile: "Mobile homepage photo",
   result: "Student achievement",
   review: "Owner-approved feedback",
-  faq: "FAQ answer",
   highlight: "Homepage highlight",
   paper: "Question paper",
   poster: "Why Inspire poster",
@@ -34,9 +35,8 @@ const labels = {
   gallery: "Gallery photo",
 };
 const leadsPerPage = 20;
-const themeOptions = ["auto", "light", "dark"];
 
-export default function Admin({ content, theme }) {
+export default function Admin({ content, pageEdits, theme }) {
   const db = content.db;
   const [session, setSession] = useState(null);
   const [checking, setChecking] = useState(Boolean(db));
@@ -271,22 +271,6 @@ export default function Admin({ content, theme }) {
             <h1>Admin panel</h1>
             <p>Manage enquiries and keep your website content current.</p>
           </div>
-          <div className="admin-theme-control">
-            <span>Appearance</span>
-            <div className="admin-theme-options" role="group" aria-label="Admin color theme">
-              {themeOptions.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  aria-pressed={theme.preference === option}
-                  onClick={() => theme.choose(option)}
-                >
-                  {option === "auto" ? "Auto" : option === "light" ? "Light" : "Dark"}
-                </button>
-              ))}
-            </div>
-            <small>{theme.preference === "auto" ? `Following device: ${theme.active}` : `Previewing ${theme.active} mode`}</small>
-          </div>
         </div>
         {!db ? (
           <p role="alert">Supabase is not configured. Add the VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY values to .env.local.</p>
@@ -325,6 +309,8 @@ export default function Admin({ content, theme }) {
             <div className="admin-tabs" role="group" aria-label="Admin sections">
               <button type="button" aria-pressed={activeTab === "leads"} onClick={() => setActiveTab("leads")}>Enquiries</button>
               <button type="button" aria-pressed={activeTab === "content"} onClick={() => setActiveTab("content")}>Website content</button>
+              <button type="button" aria-pressed={activeTab === "pages"} onClick={() => setActiveTab("pages")}>Edit page sections</button>
+              <button type="button" aria-pressed={activeTab === "faqs"} onClick={() => setActiveTab("faqs")}>Page FAQs</button>
             </div>
             {activeTab === "leads" ? (
               <section className="admin-leads" aria-label="Enquiries">
@@ -361,6 +347,10 @@ export default function Admin({ content, theme }) {
                   <button type="button" className="button outline" disabled={busy || (leadPage + 1) * leadsPerPage >= leadCount} onClick={() => loadLeads(leadPage + 1)}>Next</button>
                 </div>}
               </section>
+            ) : activeTab === "pages" ? (
+              <PageEditor db={db} pageEdits={pageEdits} />
+            ) : activeTab === "faqs" ? (
+              <FaqEditor db={db} items={items} onChanged={() => Promise.all([loadItems(), content.reload()])} />
             ) : (
             <div className="admin-layout">
               <form className="enquiry-form admin-editor" onSubmit={save} noValidate onChange={() => setFormError("")}>
@@ -435,7 +425,7 @@ export default function Admin({ content, theme }) {
               <div className="admin-list">
                 <h2>Saved content</h2>
                 {items.length === 0 && <p>No content yet.</p>}
-                {items.map((item) => <article key={item.id}>
+                {items.filter((item) => item.kind !== "faq").map((item) => <article key={item.id}>
                   <small>{labels[item.kind] || item.kind} · {item.published ? "Published" : "Draft"}</small>
                   <h3>{item.title}</h3>
                   {item.kind === "paper" && <small>{item.board} · {item.class_level} · {item.subject}</small>}

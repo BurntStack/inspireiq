@@ -76,12 +76,12 @@ The local `.env.local` stays private. Production builds also include the browser
 To activate the admin account:
 
 1. In the Supabase project, create an email/password user in **Authentication → Users** for `inspire@admin.com`. Set the password privately there; this repository does not store it.
-2. Run [`supabase-setup.sql`](supabase-setup.sql) in the project SQL Editor. It grants that Auth user admin rights, creates `site_content` and `site_leads`, enables row level security, and creates the `site-media` storage bucket. Rerun the file after updates; it is safe to repeat. If the SQL is run before the user exists, run it again after creating the user.
-3. Open `/admin` and sign in. The admin can review leads, add, edit, publish, unpublish, and delete desktop/mobile hero photos, achievements, feedback, ordered FAQ answers, homepage highlights, question papers, posters, videos, and gallery photos. Only published content appears publicly. The admin route loads on demand.
+2. Run [`supabase-setup.sql`](supabase-setup.sql) in the project SQL Editor. It grants that Auth user admin rights, creates `site_content`, `site_page_edits`, and `site_leads`, enables row level security, and creates the `site-media` storage bucket. Rerun the file after updates; it is safe to repeat. If the SQL is run before the user exists, run it again after creating the user.
+3. Open `/admin` and sign in. The admin can review leads; edit or remove existing text and photos; add, edit, or delete paragraphs; and remove or restore whole page sections. Removed built-in content stays available through **Restore original**. The Page FAQs tab edits prefilled questions and answers and adds new FAQs to a selected page. The Website content tab still manages hero photos, achievements, feedback, homepage highlights, question papers, posters, videos, and gallery photos.
 
 Student achievements use separate Supabase fields for class, board, exam, year, marks obtained, and total marks. Run the latest SQL again before saving these new fields. Select the male or female illustration and confirm permission before publishing a student's name and result. No example results are published by default.
 
-The whole site, including the admin page, has Auto, Light, and Dark appearances. Use the header controls on any page or the admin Appearance control. Auto follows the device's color scheme as it changes; manual choices are saved in that browser. Dark mode uses charcoal and black surfaces with Inspire's orange accent.
+The whole site, including the admin page, follows the device's light or dark appearance setting automatically.
 
 The publishable key is safe for browser use; a service-role key must never be added to frontend files. Admin writes are enforced by database and storage policies, not by the React interface.
 

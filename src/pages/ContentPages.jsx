@@ -22,7 +22,7 @@ export function Boards() {
         {[
           ["cbse.png", "CBSE", "Central Board"],
           ["icse.png", "ICSE", "CISCE"],
-          ["telangana-inter.png", "Telangana SSC", "State board"],
+          ["telangana-inter.png", "SSC", "State board"],
           ["cambridge.svg", "Cambridge", "International"],
           ["ib.svg", "IB", "International Baccalaureate"],
         ].map(([src, title, subtitle]) => (
@@ -48,7 +48,7 @@ export function Boards() {
   );
 }
 
-export function Classes({ onEnquire }) {
+export function Classes({ onEnquire, faqs = [] }) {
   const offerings = [
     { id: "primary-tuition", title: "Primary School Tuition", subtitle: "Classes 3–5", description: "Reading, writing, arithmetic, and steady support across core subjects." },
     { id: "middle-high-tuition", title: "Middle & High School Tuition", subtitle: "Classes 6–10", description: "Clear concepts, subject practice, chapter tests, and exam preparation." },
@@ -154,11 +154,7 @@ export function Classes({ onEnquire }) {
           </div>
         </div>
       </section>
-      <FAQ
-        items={reference.faqs.filter((item) =>
-          ["faq-2", "faq-3", "faq-4", "faq-5", "faq-6"].includes(item.id),
-        )}
-      />
+      <FAQ page="/classes" extraFaqs={faqs} />
       <CTA onEnquire={onEnquire} />
     </>
   );
@@ -236,7 +232,7 @@ export function ContactDetails() {
   );
 }
 
-export function Contact({ onEnquire }) {
+export function Contact({ onEnquire, faqs = [] }) {
   return (
     <>
       <PageHero
@@ -281,11 +277,7 @@ export function Contact({ onEnquire }) {
           <ContactDetails />
         </div>
       </section>
-      <FAQ
-        items={reference.faqs.filter((item) =>
-          ["faq-1", "faq-7", "faq-8", "faq-9"].includes(item.id),
-        )}
-      />
+      <FAQ page="/contact" extraFaqs={faqs} />
     </>
   );
 }

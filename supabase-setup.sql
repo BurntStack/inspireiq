@@ -41,6 +41,8 @@ create table if not exists public.site_content (
   rating integer check (rating between 1 and 5),
   source_url text,
   sort_order integer not null default 0,
+  page_path text,
+  preset_id text,
   published boolean not null default false,
   created_at timestamptz not null default now()
 );
@@ -55,6 +57,11 @@ alter table public.site_content add column if not exists result_total numeric(7,
 alter table public.site_content add column if not exists rating integer;
 alter table public.site_content add column if not exists source_url text;
 alter table public.site_content add column if not exists sort_order integer not null default 0;
+alter table public.site_content add column if not exists page_path text;
+alter table public.site_content add column if not exists preset_id text;
+create unique index if not exists site_faq_preset_page_unique
+  on public.site_content (page_path, preset_id)
+  where kind = 'faq' and preset_id is not null;
 alter table public.site_content drop constraint if exists site_content_kind_check;
 alter table public.site_content add constraint site_content_kind_check check (kind in ('hero', 'hero_mobile', 'result', 'review', 'faq', 'highlight', 'paper', 'poster', 'video', 'gallery'));
 alter table public.site_content enable row level security;
@@ -78,6 +85,34 @@ create policy "Admins update content" on public.site_content
   with check ((select public.is_site_admin()));
 drop policy if exists "Admins delete content" on public.site_content;
 create policy "Admins delete content" on public.site_content
+  for delete to authenticated using ((select public.is_site_admin()));
+
+-- Text and image changes to existing page sections. Deleting a row restores
+-- the original value included in the website build.
+create table if not exists public.site_page_edits (
+  page_path text not null,
+  field_key text not null,
+  field_type text not null check (field_type in ('text', 'image', 'alt')),
+  value text not null,
+  updated_at timestamptz not null default now(),
+  primary key (page_path, field_key)
+);
+alter table public.site_page_edits enable row level security;
+grant select on public.site_page_edits to anon, authenticated;
+grant insert, update, delete on public.site_page_edits to authenticated;
+drop policy if exists "Public read page edits" on public.site_page_edits;
+create policy "Public read page edits" on public.site_page_edits
+  for select to anon, authenticated using (true);
+drop policy if exists "Admins add page edits" on public.site_page_edits;
+create policy "Admins add page edits" on public.site_page_edits
+  for insert to authenticated with check ((select public.is_site_admin()));
+drop policy if exists "Admins update page edits" on public.site_page_edits;
+create policy "Admins update page edits" on public.site_page_edits
+  for update to authenticated
+  using ((select public.is_site_admin()))
+  with check ((select public.is_site_admin()));
+drop policy if exists "Admins delete page edits" on public.site_page_edits;
+create policy "Admins delete page edits" on public.site_page_edits
   for delete to authenticated using ((select public.is_site_admin()));
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
