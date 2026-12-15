@@ -177,6 +177,27 @@ html[data-theme="dark"] .page-card,
 html[data-theme="dark"] .board-logo { background: #1b1c1f; color: #f3f3f4; border-color: #393b40; box-shadow: 0 8px 24px #0004; }
 html[data-theme="dark"] .program.dark { background: #27221e; border-color: #674529; }
 html[data-theme="dark"] .features { background: #393b40; border-color: #393b40; }
+.why-us .features,
+html[data-theme="dark"] .why-us .features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1px;
+  background: transparent;
+  border: 0;
+}
+.why-us .features article {
+  flex: 0 0 calc((100% - 2px) / 3);
+  min-width: 0;
+  border: 1px solid #e7e9ef;
+}
+html[data-theme="dark"] .why-us .features article { border-color: #393b40; }
+@media (max-width: 800px) {
+  .why-us .features article { flex-basis: calc((100% - 1px) / 2); }
+}
+@media (max-width: 560px) {
+  .why-us .features article { flex-basis: 100%; }
+}
 html[data-theme="dark"] .features article:hover,
 html[data-theme="dark"] .offering-card:hover,
 html[data-theme="dark"] .resource-card:hover,
