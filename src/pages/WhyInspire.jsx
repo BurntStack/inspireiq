@@ -45,7 +45,7 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
       </section>
       <section className="section cream" id="why-us">
         <div className="wrap">
-          <SectionHeading kicker="WHY CHOOSE INSPIRE" title={<>Personal attention.<br /><em>Steady progress.</em></>}>
+          <SectionHeading kicker="WHY CHOOSE INSPIRE" title={<>A better way<br /><em>to learn.</em></>}>
             A calm learning environment, clear explanations, and consistent practice support every stage of the learning journey.
           </SectionHeading>
           <div className="features">
@@ -67,7 +67,7 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
             </figure>
             <div>
               <div className="kicker">ABOUT THE TEACHER</div>
-              <h2>A better way<br /><em>to learn.</em></h2>
+              <h2>Personal attention.<br /><em>Steady progress.</em></h2>
               <p>{reference.teacher.philosophy}</p>
               <p>Speak with Inspire about your child's learning needs and the right class or batch.</p>
               <ul className="check-list">
