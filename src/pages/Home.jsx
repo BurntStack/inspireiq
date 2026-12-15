@@ -1,5 +1,6 @@
 ﻿import React from "react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import Reviews from "../components/Reviews.jsx";
 import Highlights from "../components/Highlights.jsx";
 import { CTA } from "../components/Shared.jsx";
@@ -7,15 +8,19 @@ import { GallerySection } from "./Gallery.jsx";
 import { ResultsSection, ContactDetails } from "./ContentPages.jsx";
 import { batchSchedule, weeklySubjectSchedule } from "../data/schedule.js";
 import { faqsForPage } from "../lib/faqs.js";
-export default function Home({ onEnquire, results, reviews, heroImage, heroMobileImage, highlights = [], gallery = [], faqs = [] }) {
+export default function Home({ onEnquire, results, reviews, reviewSummary, metrics = [], testimonials = [], heroImage, heroMobileImage, highlights = [], gallery = [], faqs = [] }) {
+  const [heroOption, setHeroOption] = useState(0);
+  const heroPhotos = [heroImage || "/assets/small-group-learning.jpg", "/assets/hero-reference.jpg"];
+  const activeHeroPhoto = heroPhotos[heroOption];
+  const activeMobilePhoto = heroOption === 0 ? heroMobileImage || activeHeroPhoto : activeHeroPhoto;
   return (
     <>
       <section
         className="hero"
         id="home"
         style={{
-          ...(heroImage ? { "--hero-photo": `url("${heroImage.replaceAll('"', "%22")}")` } : {}),
-          ...(heroMobileImage ? { "--hero-photo-mobile": `url("${heroMobileImage.replaceAll('"', "%22")}")` } : {}),
+          "--hero-photo": `url("${activeHeroPhoto.replaceAll('"', "%22")}")`,
+          "--hero-photo-mobile": `url("${activeMobilePhoto.replaceAll('"', "%22")}")`,
         }}
       >
         <div className="wrap hero-grid">
@@ -59,7 +64,7 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
               </div>
               <div>
                 <b>{"Inter"}</b>
-                <span>{"MPC · BiPC · MEC · CEC"}</span>
+                <span>{"MPC · BiPC · CEC"}</span>
               </div>
             </div>
           </div>
@@ -106,9 +111,11 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
           </div>
         </div>
         <div className="hero-footer">
-          {"SCROLL TO EXPLORE "}
-          <span>{"↓"}</span>
-          {" PERSONAL LEARNING. REAL PROGRESS."}
+          <span>SCROLL TO EXPLORE ↓ PERSONAL LEARNING. REAL PROGRESS.</span>
+          <div className="hero-photo-options" role="group" aria-label="Homepage photos">
+            {heroPhotos.map((_, index) => <button key={index} type="button" aria-label={`Show classroom photo ${index + 1}`}
+              aria-pressed={heroOption === index} onClick={() => setHeroOption(index)}>{index + 1}</button>)}
+          </div>
         </div>
       </section>
 
@@ -170,13 +177,13 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
               <h3>{"Classes 9–10"}</h3>
               <p>
                 {
-                  "Special focus on Maths and Science, chapter-wise tests, revision and examination-pattern preparation."
+                  "Mathematics, Science and Social Studies with concept explanations, chapter tests and exam preparation."
                 }
               </p>
               <div className="tags">
                 <span>{"Maths"}</span>
                 <span>{"Science"}</span>
-                <span>{"Revision"}</span>
+                <span>{"Social"}</span>
               </div>
               <button onClick={() => onEnquire()}>{"Enquire now"}</button>
             </article>
@@ -186,13 +193,12 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
               <h3>{"Intermediate"}</h3>
               <p>
                 {
-                  "Academic support for Intermediate streams. Contact us to confirm current subject and batch availability."
+                  "Stream-focused guidance for MPC, BiPC and CEC. Ask about current subjects and batch availability."
                 }
               </p>
               <div className="tags">
                 <span>{"MPC"}</span>
                 <span>{"BiPC"}</span>
-                <span>{"MEC"}</span>
                 <span>{"CEC"}</span>
               </div>
               <button onClick={() => onEnquire()}>{"Enquire now"}</button>
@@ -409,7 +415,7 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
             </p>
           </div>
           <div className="subject-flash-grid">
-            {["Maths", "Science", "Social", "Hindi", "English", "Telugu", "MPC", "BiPC", "CEC", "MEC"].map((subject) => (
+            {["Maths", "Science", "Social", "Hindi", "English", "Telugu", "MPC", "BiPC", "CEC"].map((subject) => (
               <Link key={subject} to={`/study-materials?subject=${encodeURIComponent(subject)}`}>
                 <span aria-hidden="true">✦</span><strong>{subject}</strong><small>Explore papers →</small>
               </Link>
@@ -422,8 +428,8 @@ export default function Home({ onEnquire, results, reviews, heroImage, heroMobil
           </div>
         </div>
       </section>
-      <ResultsSection preview published={results} />
-      <Reviews preview extraReviews={reviews} />
+      <ResultsSection preview published={results} metrics={metrics} testimonials={testimonials} />
+      <Reviews preview extraReviews={reviews} summary={reviewSummary} />
 
       <CTA onEnquire={onEnquire} />
       <section className="section contact">

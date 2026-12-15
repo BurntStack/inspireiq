@@ -53,9 +53,9 @@ Update `public/assets/` for React public media. The CSS hero background uses `/a
 
 ## Google reviews
 
-The public listing for **Inspire Educational Institutions (Tuition Centre)** was checked on **6 December 2026**: **4.9/5 from 123 reviews**. The site keeps four sourced five-star excerpts as its fallback until the owner publishes approved reviews through admin.
+The public listing for **Inspire Educational Institutions (Tuition Centre)** was checked on **6 December 2026**: **4.9/5 from 123 reviews**. The site keeps four sourced excerpts as its fallback until the owner publishes more approved reviews through admin. The carousel supports up to ten distinct reviews, with owner-selected reviews ordered first.
 
-Cards show unchanged short excerpts, original reviewer display names, actual ratings, dates, and individual source links. This is a dated snapshot, not an automatically updating Google API connection. Refresh `src/data/reviews.json` from the original listing when needed.
+Cards show short excerpts, original reviewer display names, ratings, dates, and individual source links. The rating and review count are a dated snapshot. Admin can update the rating, count, checked date, and review selection/order through **Website content**. Automatic Google updates require separate API credentials and integration: Place Details returns rating/count but only up to five reviews; Business Profile review listing requires authorized business access. No extra Google reviews should be invented to fill ten slots.
 
 Cards move continuously in a loop with no visible scrollbar. The Pause button, keyboard focus, and touch stop autoplay. Reduced-motion preferences are respected.
 
@@ -77,9 +77,9 @@ To activate the admin account:
 
 1. In the Supabase project, create an email/password user in **Authentication → Users** for `inspire@admin.com`. Set the password privately there; this repository does not store it.
 2. Run [`supabase-setup.sql`](supabase-setup.sql) in the project SQL Editor. It grants that Auth user admin rights, creates `site_content`, `site_page_edits`, and `site_leads`, enables row level security, and creates the `site-media` storage bucket. Rerun the file after updates; it is safe to repeat. If the SQL is run before the user exists, run it again after creating the user.
-3. Open `/admin` and sign in. The admin can review leads; edit or remove existing text and photos; add, edit, or delete paragraphs; and remove or restore whole page sections. Removed built-in content stays available through **Restore original**. The Page FAQs tab edits prefilled questions and answers and adds new FAQs to a selected page. The Website content tab still manages hero photos, achievements, feedback, homepage highlights, question papers, posters, videos, and gallery photos.
+3. Open `/admin` and sign in. The admin can review leads; edit or remove existing text and photos; add, edit, or delete paragraphs; and remove or restore whole page sections. Removed built-in content stays available through **Restore original**. The Page FAQs tab edits prefilled questions and answers and adds new FAQs to a selected page. The Website content tab also manages hero photos, up to five additional Why Inspire features, verified student totals, student testimonials and videos, owner-selected feedback, a manually checked Google rating snapshot, homepage highlights, question papers, posters, videos, and gallery photos.
 
-Student achievements use separate Supabase fields for class, board, exam, year, marks obtained, and total marks. Run the latest SQL again before saving these new fields. Select the male or female illustration and confirm permission before publishing a student's name and result. No example results are published by default.
+Student achievements use separate Supabase fields for class, board, exam, year, marks obtained, and total marks. Run the latest SQL again before saving these new fields. Select the male or female illustration and confirm permission before publishing a student's name and result. The results page displays the 2013 legacy now; student strength and pass totals remain unpublished until verified numbers and periods are entered and published in admin.
 
 The whole site, including the admin page, follows the device's light or dark appearance setting automatically.
 

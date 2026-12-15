@@ -22,24 +22,27 @@ function ReviewCard({ review, duplicate = false }) {
   </article>;
 }
 
-export default function Reviews({ preview = false, extraReviews = [] }) {
+export default function Reviews({ preview = false, extraReviews = [], summary }) {
   const track = useRef(null);
   const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const rows = [
-    ...(extraReviews.length ? [] : google.reviews.filter((review) => review.rating === 5)),
-    ...extraReviews.map((item) => ({
+  const rating = summary ? Number(summary.result_score) : google.rating;
+  const count = summary ? Number(summary.result_total) : google.count;
+  const checkedOn = summary?.description || google.checkedOn;
+  const source = summary?.source_url || google.source;
+  const selected = [...extraReviews].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)).map((item) => ({
       id: item.id,
       author: item.title,
       text: item.description,
       url: item.source_url,
       rating: item.rating,
       date: item.created_at?.slice(0, 10),
-      isExcerpt: false,
-      manual: true,
-    })),
-  ].slice(0, 5);
+      isExcerpt: Boolean(item.source_url),
+      manual: !item.source_url,
+    }));
+  const selectedUrls = new Set(selected.map((item) => item.url).filter(Boolean));
+  const rows = [...selected, ...google.reviews.filter((review) => !selectedUrls.has(review.url))].slice(0, 10);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setReduced(media.matches);
@@ -98,23 +101,24 @@ export default function Reviews({ preview = false, extraReviews = [] }) {
           <div>
             <span className="google-word">Google</span>
             <strong>
-              {google.rating.toFixed(1)} <span>/ 5</span>
+              {rating.toFixed(1)} <span>/ 5</span>
             </strong>
             <span
               className="stars"
-              aria-label={`${google.rating} out of 5 stars`}
+              aria-label={`${rating} out of 5 stars`}
+              style={{ "--rating-percent": `${rating / 5 * 100}%` }}
             >
               ★★★★★
             </span>
             <p>
-              {google.count} reviews · Checked{" "}
-              {new Date(google.checkedOn).toLocaleDateString("en-IN", {
+              {count} reviews · Checked{" "}
+              {new Date(checkedOn).toLocaleDateString("en-IN", {
                 dateStyle: "medium",
                 timeZone: "UTC",
               })}
             </p>
           </div>
-          <ExternalLink href={google.source} className="button outline">
+          <ExternalLink href={source} className="button outline">
             Read all Google reviews
           </ExternalLink>
         </div>
@@ -167,7 +171,7 @@ export default function Reviews({ preview = false, extraReviews = [] }) {
             {rows.map((review) => <ReviewCard review={review} duplicate key={`copy-${review.id}`} />)}
           </div>
         </div>
-        <p className="source-note">{extraReviews.length ? "Feedback selected and shared by Inspire. Visit Google for public reviews and current ratings." : "Public Google review excerpts. Ratings and counts may change; visit Google for the latest feedback."}</p>
+        <p className="source-note">Selected feedback and public Google review excerpts. Google rating and count are a manually checked snapshot; visit Google for current figures.</p>
         {preview && (
           <div className="centerbtn">
             <Link className="button outline" to="/reviews">

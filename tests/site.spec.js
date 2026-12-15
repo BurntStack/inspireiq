@@ -26,7 +26,7 @@ for (const width of [1440, 390]) {
     for (const route of routes) {
       await page.goto(route);
       await expect(page.locator("main h1")).toHaveCount(1);
-      await expect(page.locator(".site-header .logo img:visible")).toBeVisible();
+      await expect(page.locator(".site-header .brand-lockup:visible")).toContainText("Education Institutions");
       if (width < 801)
         await page
           .getByRole("button", { name: "Open navigation menu" })
@@ -53,12 +53,12 @@ test("appearance follows the device setting without visible theme controls", asy
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await expect(page.locator(".site-header .logo-image--dark")).toBeVisible();
+  await expect(page.locator(".site-header .brand-lockup")).toBeVisible();
   await expect(page.getByRole("button", { name: /^(auto|dark|light)$/i })).toHaveCount(0);
 
   await page.emulateMedia({ colorScheme: "light" });
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  await expect(page.locator(".site-header .logo-image--light")).toBeVisible();
+  await expect(page.locator(".site-header .brand-lockup")).toBeVisible();
 });
 
 test("navigation works client-side, supports history and legacy HTML links", async ({
@@ -349,7 +349,7 @@ test("review cards loop without a visible scrollbar and respect reduced motion",
 
 test("gallery filters and accessible photo viewer work", async ({ page }) => {
   await page.goto("/gallery");
-  await expect(page.locator(".gallery-tile")).toHaveCount(3);
+  await expect(page.locator(".gallery-tile")).toHaveCount(6);
   await page.getByRole("button", { name: "Teaching", exact: true }).click();
   await expect(page.locator(".gallery-tile")).toHaveCount(1);
   await page
@@ -374,8 +374,6 @@ test("gallery filters and accessible photo viewer work", async ({ page }) => {
   );
   await page.keyboard.press("Escape");
   await expect(page.locator("video")).toHaveCount(0);
-  await page.goto("/why-inspire");
-  await expect(page.locator("video")).toHaveCount(9);
 });
 
 test("enquiry validates and prepares a WhatsApp handoff without claiming a saved lead", async ({

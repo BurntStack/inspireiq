@@ -111,6 +111,9 @@ export default function App() {
     setEnquiry(initial?.subject ? { subject: initial.subject } : {});
   const results = content.rows.filter((row) => row.kind === "result");
   const reviews = content.rows.filter((row) => row.kind === "review");
+  const reviewSummary = content.rows.find((row) => row.kind === "review_summary");
+  const metrics = content.rows.filter((row) => row.kind === "metric");
+  const testimonials = content.rows.filter((row) => row.kind === "testimonial");
   const heroImage = content.rows.find((row) => row.kind === "hero")?.image_url;
   const heroMobileImage = content.rows.find((row) => row.kind === "hero_mobile")?.image_url;
   const latestPaper = content.rows.find((row) => row.kind === "paper");
@@ -149,6 +152,9 @@ export default function App() {
                 onEnquire={onEnquire}
                 results={results}
                 reviews={reviews}
+                reviewSummary={reviewSummary}
+                metrics={metrics}
+                testimonials={testimonials}
                 heroImage={heroImage}
                 heroMobileImage={heroMobileImage}
                 highlights={content.rows.filter((row) => row.kind === "highlight")}
@@ -166,7 +172,7 @@ export default function App() {
           />
           <Route
             path="/results"
-            element={<Results onEnquire={onEnquire} published={results} />}
+            element={<Results onEnquire={onEnquire} published={results} metrics={metrics} testimonials={testimonials} />}
           />
           <Route
             path="/reviews"
@@ -177,7 +183,7 @@ export default function App() {
                   label="Reviews"
                   intro="Read feedback from families and students, and find Inspire on Google."
                 />
-                <Reviews extraReviews={reviews} />
+                <Reviews extraReviews={reviews} summary={reviewSummary} />
                 <CTA onEnquire={onEnquire} />
               </>
             }

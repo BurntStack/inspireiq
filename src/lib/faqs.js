@@ -9,7 +9,7 @@ export const faqPages = [
 ];
 
 const homeFaqs = [
-  { id: "home-1", question: "Which classes can enquire?", answer: "Classes 3–10 and Intermediate (MPC, BiPC, MEC, CEC) are covered. Contact Inspire to discuss the right subject plan." },
+  { id: "home-1", question: "Which classes can enquire?", answer: "Classes 3–8 cover all subjects. Classes 9–10 cover Mathematics, Science and Social Studies. Intermediate streams include MPC, BiPC and CEC." },
   { id: "home-2", question: "Which boards are covered?", answer: "The programmes shown include CBSE, ICSE, SSC, Cambridge and IB. Contact Inspire for class details." },
   { id: "home-3", question: "Where are classes held?", answer: "At the home-based tuition centre in East Marredpally, opposite the HMWS Water Tank, near Shenoy Hospital." },
   { id: "home-4", question: "Can I ask for a demo?", answer: "Yes. Ask Inspire about a demo class and the available time." },

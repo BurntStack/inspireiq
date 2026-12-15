@@ -18,6 +18,13 @@ export const navItems = [
 export const whatsapp = "https://wa.me/919912342261";
 export const directions = reference.location.directionsUrl;
 
+function BrandLogo() {
+  return <span className="brand-lockup">
+    <span className="brand-mark" aria-hidden="true">✦</span>
+    <span className="brand-words"><strong>Inspire</strong><small>Education Institutions</small></span>
+  </span>;
+}
+
 export function ExternalLink({ children, ...props }) {
   return (
     <a target="_blank" rel="noopener noreferrer" {...props}>
@@ -55,22 +62,7 @@ export function Header({ onEnquire, latestPaper }) {
           }
         }}
       >
-        <Link className="logo" to="/" aria-label="Inspire home">
-          <img
-            className="logo-image logo-image--light"
-            src="/assets/inspire-logo-light.png"
-            alt="Inspire Educational Institutions — Learn to Lead, Since 2013"
-            width="170"
-            height="61"
-          />
-          <img
-            className="logo-image logo-image--dark"
-            src="/assets/inspire-logo-dark.png"
-            alt="Inspire Educational Institutions — Learn to Lead, Since 2013"
-            width="170"
-            height="61"
-          />
-        </Link>
+        <Link className="logo brand-logo" to="/" aria-label="Inspire home"><BrandLogo /></Link>
         <nav
           id="primary-nav"
           aria-label="Primary navigation"
@@ -115,14 +107,7 @@ export function Footer({ onEnquire, showContactControls = true }) {
       <footer>
         <div className="wrap footergrid">
           <div>
-            <Link className="logo footer-logo" to="/" aria-label="Inspire home">
-              <img
-                src="/assets/inspire-logo-dark.png"
-                alt="Inspire Educational Institutions"
-                width="210"
-                height="75"
-              />
-            </Link>
+            <Link className="logo footer-logo brand-logo" to="/" aria-label="Inspire home"><BrandLogo /></Link>
             <p>
               Personal attention. Stronger concepts.
               <br />
@@ -170,9 +155,9 @@ export function Footer({ onEnquire, showContactControls = true }) {
   );
 }
 
-export function PageHero({ title, intro, label }) {
+export function PageHero({ title, intro, label, className = "" }) {
   return (
-    <section className="section page-hero">
+    <section className={`section page-hero ${className}`.trim()}>
       <div className="wrap">
         <div className="breadcrumb">
           <Link to="/">Home</Link>

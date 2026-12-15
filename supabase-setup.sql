@@ -26,7 +26,7 @@ on conflict (user_id) do nothing;
 
 create table if not exists public.site_content (
   id uuid primary key default gen_random_uuid(),
-  kind text not null check (kind in ('hero', 'hero_mobile', 'result', 'review', 'faq', 'highlight', 'paper', 'poster', 'video', 'gallery')),
+  kind text not null check (kind in ('hero', 'hero_mobile', 'result', 'review', 'faq', 'highlight', 'paper', 'poster', 'video', 'gallery', 'why_feature', 'metric', 'testimonial', 'review_summary')),
   title text not null,
   description text not null default '',
   image_url text,
@@ -63,7 +63,7 @@ create unique index if not exists site_faq_preset_page_unique
   on public.site_content (page_path, preset_id)
   where kind = 'faq' and preset_id is not null;
 alter table public.site_content drop constraint if exists site_content_kind_check;
-alter table public.site_content add constraint site_content_kind_check check (kind in ('hero', 'hero_mobile', 'result', 'review', 'faq', 'highlight', 'paper', 'poster', 'video', 'gallery'));
+alter table public.site_content add constraint site_content_kind_check check (kind in ('hero', 'hero_mobile', 'result', 'review', 'faq', 'highlight', 'paper', 'poster', 'video', 'gallery', 'why_feature', 'metric', 'testimonial', 'review_summary'));
 alter table public.site_content enable row level security;
 grant select on public.site_content to anon, authenticated;
 grant insert, update, delete on public.site_content to authenticated;

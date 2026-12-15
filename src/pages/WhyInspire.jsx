@@ -3,6 +3,13 @@ import { Link } from "react-router-dom";
 import reference from "../data/reference.json";
 import { CTA, FAQ, PageHero, SectionHeading } from "../components/Shared.jsx";
 
+const requestedTeachingFeatures = [
+  { title: "Specialized Maths & Science", description: "Regular Mathematics and Science lessons with subject-focused teaching and expert guidance." },
+  { title: "Individual Attention", description: "Teachers notice each student's strengths and gaps, then explain topics at a pace they can follow." },
+  { title: "Doubt-Clearing Sessions", description: "Dedicated time to raise questions and revisit steps that were unclear in class." },
+  { title: "Concept Clarification", description: "Focused classes explain the reasoning behind answers before moving to exam practice." },
+];
+
 export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
   const uploadedPosters = content.filter((item) => item.kind === "poster" && item.image_url);
   const posters = [
@@ -14,6 +21,10 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
       })),
   ];
   const uploadedVideos = content.filter((item) => item.kind === "video" && item.image_url);
+  const teachingFeatures = [...reference.whyChoose, ...requestedTeachingFeatures,
+    ...content.filter((item) => item.kind === "why_feature" && item.published)
+      .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0))
+      .map((item) => ({ title: item.title, description: item.description }))];
   const videos = [...uploadedVideos, ...Array.from({ length: 9 }, (_, index) => ({
     id: `video-${index}`,
     title: `Inspire promotional video ${index + 1}`,
@@ -49,10 +60,10 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
             A calm learning environment, clear explanations, and consistent practice support every stage of the learning journey.
           </SectionHeading>
           <div className="features">
-            {reference.whyChoose.map((item, index) => <article key={item.title} id={[
+            {teachingFeatures.map((item, index) => <article key={item.title} id={[
               "personal-attention", "learning-environment", "subject-wise-teaching", "chapter-tests", "practice", "exam-preparation",
             ][index]}>
-              <i aria-hidden="true">{["◉", "◇", "✦", "▤", "◎", "⌖"][index]}</i>
+              <i aria-hidden="true">{["◉", "◇", "✦", "▤", "◎", "⌖"][index % 6]}</i>
               <h3>{item.title}</h3><p>{item.description}</p>
             </article>)}
           </div>
@@ -97,9 +108,9 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
         <div className="wrap">
           <SectionHeading kicker="PROGRAMMES" title={<>A path for <em>every stage.</em></>}>Classes 3–10 and Intermediate, with small batches and room for questions.</SectionHeading>
           <div className="why-programmes">
-            <Link to="/classes#primary-tuition">Primary <strong>Classes 3–5</strong><span>Explore classes →</span></Link>
-            <Link to="/classes#middle-high-tuition">Middle & High <strong>Classes 6–10</strong><span>Explore classes →</span></Link>
-            <Link to="/classes#intermediate">Intermediate <strong>MPC · BiPC · CEC · MEC</strong><span>Explore classes →</span></Link>
+            <Link to="/classes#primary-tuition">All subjects <strong>Classes 3–8</strong><span>Explore classes →</span></Link>
+            <Link to="/classes#middle-high-tuition">Maths · Science · Social <strong>Classes 9–10</strong><span>Explore classes →</span></Link>
+            <Link to="/classes#intermediate">Intermediate <strong>MPC · BiPC · CEC</strong><span>Explore classes →</span></Link>
           </div>
         </div>
       </section>

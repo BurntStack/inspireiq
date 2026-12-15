@@ -50,12 +50,12 @@ export function Boards() {
 
 export function Classes({ onEnquire, faqs = [] }) {
   const offerings = [
-    { id: "primary-tuition", title: "Primary School Tuition", subtitle: "Classes 3–5", description: "Reading, writing, arithmetic, and steady support across core subjects." },
-    { id: "middle-high-tuition", title: "Middle & High School Tuition", subtitle: "Classes 6–10", description: "Clear concepts, subject practice, chapter tests, and exam preparation." },
+    { id: "primary-tuition", title: "All-Subject Tuition", subtitle: "Classes 3–8", description: "Support across all school subjects, with textbook coverage, concept clarification, homework help and regular practice." },
+    { id: "middle-high-tuition", title: "High School Tuition", subtitle: "Classes 9–10", description: "Mathematics, Science and Social Studies, with chapter tests, doubt clearing and exam preparation." },
     {
       id: "intermediate",
       title: "Intermediate Tuition",
-      subtitle: "MPC · BiPC · CEC · MEC",
+      subtitle: "MPC · BiPC · CEC",
       description: "Stream-focused guidance and practice for Intermediate students.",
     },
   ];
@@ -160,13 +160,22 @@ export function Classes({ onEnquire, faqs = [] }) {
   );
 }
 
-export function ResultsSection({ preview = false, published = [] }) {
+export function ResultsSection({ preview = false, published = [], metrics = [], testimonials = [] }) {
+  const orderedMetrics = [...metrics].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
+  const orderedTestimonials = [...testimonials].sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
   return (
     <section className="section" id="results">
       <div className="wrap">
         <SectionHeading kicker="STUDENT ACHIEVEMENTS" title={<>Progress worth <em>celebrating.</em></>}>
-          Achievements shared with permission by Inspire families.
+          Supporting students since 2013. Individual achievements and verified totals are shared with permission.
         </SectionHeading>
+        <div className="achievement-numbers">
+          <article><strong>2013</strong><span>Inspiring learners since</span></article>
+          {orderedMetrics.map((item) => <article key={item.id}>
+            <strong>{Number(item.result_score).toLocaleString("en-IN")}</strong>
+            <span>{item.title}</span><small>{item.description}</small>
+          </article>)}
+        </div>
         {published.length ? <div className="result-grid">
           {published.map((item) => <article className="result-card student-result" key={item.id}>
             <div className="student-result-head">
@@ -184,16 +193,25 @@ export function ResultsSection({ preview = false, published = [] }) {
             {item.description && <p className="student-result-note">{item.description}</p>}
           </article>)}
         </div> : <div className="empty-state"><h3>Student achievements are coming soon</h3><p>Inspire will share approved results here.</p></div>}
+        {orderedTestimonials.length > 0 && <div className="student-testimonials">
+          <h3>Student experiences</h3>
+          <div className="result-grid">{orderedTestimonials.map((item) => <article className="result-card" key={item.id}>
+            <blockquote>“{item.description}”</blockquote><strong>{item.title}</strong>
+            {item.image_url && (item.image_url.toLowerCase().split("?")[0].endsWith(".mp4")
+              ? <video controls preload="none" src={item.image_url} aria-label={`${item.title} testimonial video`} />
+              : <a href={item.image_url} target="_blank" rel="noopener noreferrer">Watch testimonial video</a>)}
+          </article>)}</div>
+        </div>}
         {preview && <div className="centerbtn"><Link className="button outline" to="/results">View student achievements</Link></div>}
       </div>
     </section>
   );
 }
 
-export function Results({ onEnquire, published }) {
+export function Results({ onEnquire, published, metrics = [], testimonials = [] }) {
   return <>
     <PageHero title="Student Results" intro="Approved student achievements shared by Inspire." />
-    <ResultsSection published={published} />
+    <ResultsSection published={published} metrics={metrics} testimonials={testimonials} />
     <CTA onEnquire={onEnquire} />
   </>;
 }
@@ -236,6 +254,7 @@ export function Contact({ onEnquire, faqs = [] }) {
   return (
     <>
       <PageHero
+        className="contact-hero"
         title="Contact Inspire"
         intro="Enquire about a demo or find directions to our tuition centre in East Marredpally, Secunderabad."
       />

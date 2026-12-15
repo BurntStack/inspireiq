@@ -5,7 +5,7 @@ import { CTA, Dialog, PageHero, SectionHeading } from "../components/Shared.jsx"
 
 const schoolClasses = ["3", "4", "5", "6", "7", "8", "9", "10", "Inter 1st", "Inter 2nd"];
 const sampleBoard = "Board not specified";
-const subjectNames = ["Mathematics", "Science", "Social Studies", "English", "Hindi", "Telugu", "Physics", "Chemistry", "Biology", "MPC", "BiPC", "CEC", "MEC"];
+const subjectNames = ["Mathematics", "Science", "Social Studies", "English", "Hindi", "Telugu", "Physics", "Chemistry", "Biology", "MPC", "BiPC", "CEC"];
 const aliases = { Maths: "Mathematics", Social: "Social Studies" };
 
 function practiceClass(item) {

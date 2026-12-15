@@ -33,6 +33,10 @@ const labels = {
   poster: "Why Inspire poster",
   video: "Promo video",
   gallery: "Gallery photo",
+  why_feature: "Why Inspire feature",
+  metric: "Verified student total",
+  testimonial: "Student testimonial",
+  review_summary: "Google rating snapshot",
 };
 const leadsPerPage = 20;
 
@@ -158,7 +162,15 @@ export default function Admin({ content, pageEdits, theme }) {
       setFormError(validationError);
       return;
     }
-    if (draft.published && ["result", "review"].includes(draft.kind) && !form.elements.consent?.checked) {
+    if (draft.kind === "why_feature" && !draft.id && items.filter((item) => item.kind === "why_feature").length >= 5) {
+      setFormError("You can add up to five extra Why Inspire features.");
+      return;
+    }
+    if (draft.kind === "review_summary" && !draft.id && items.some((item) => item.kind === "review_summary")) {
+      setFormError("Edit the existing Google rating snapshot to keep one current record.");
+      return;
+    }
+    if (draft.published && ["result", "review", "metric", "testimonial", "review_summary"].includes(draft.kind) && !form.elements.consent?.checked) {
       setFormError("Confirm you have permission to publish this content.");
       return;
     }
@@ -168,7 +180,7 @@ export default function Admin({ content, pageEdits, theme }) {
     let uploadedPath = null;
     try {
       if (file?.size) {
-        const allowed = draft.kind === "paper" ? ["application/pdf"] : draft.kind === "video" ? ["video/mp4"] : ["image/jpeg", "image/png", "image/webp"];
+        const allowed = draft.kind === "paper" ? ["application/pdf"] : ["video", "testimonial"].includes(draft.kind) ? ["video/mp4"] : ["image/jpeg", "image/png", "image/webp"];
         if (!allowed.includes(file.type) || file.size > 52428800)
           throw new Error("Choose a file in the requested format smaller than 50 MB.");
         uploadedPath = `${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9.-]/g, "-")}`;
@@ -192,8 +204,8 @@ export default function Admin({ content, pageEdits, theme }) {
         class_level: ["paper", "result"].includes(draft.kind) ? draft.class_level.trim() || null : null,
         subject: ["paper", "result"].includes(draft.kind) ? (draft.subject || "").trim() || null : null,
         rating: draft.kind === "review" ? Number(draft.rating) || 5 : null,
-        source_url: draft.kind === "review" ? (draft.source_url || "").trim() || null : null,
-        sort_order: draft.kind === "faq" ? Number(draft.sort_order) || 0 : 0,
+        source_url: ["review", "review_summary"].includes(draft.kind) ? (draft.source_url || "").trim() || null : null,
+        sort_order: ["faq", "review", "why_feature", "metric", "testimonial"].includes(draft.kind) ? Number(draft.sort_order) || 0 : 0,
       };
       if (draft.kind === "result") Object.assign(row, {
         exam_name: draft.exam_name.trim(),
@@ -201,6 +213,8 @@ export default function Admin({ content, pageEdits, theme }) {
         result_score: Number(draft.result_score),
         result_total: Number(draft.result_total),
       });
+      if (draft.kind === "metric") row.result_score = Number(draft.result_score);
+      if (draft.kind === "review_summary") Object.assign(row, { result_score: Number(draft.result_score), result_total: Number(draft.result_total) });
       const query = draft.id
         ? db.from("site_content").update(row).eq("id", draft.id)
         : db.from("site_content").insert(row);
@@ -369,13 +383,23 @@ export default function Admin({ content, pageEdits, theme }) {
                   </select>
                 </label>}
                 {!(["hero", "hero_mobile", "highlight"].includes(draft.kind)) && <label>
-                  {draft.kind === "review" ? "Reviewer name" : draft.kind === "faq" ? "Question" : draft.kind === "result" ? "Student name" : "Title"}
+                  {draft.kind === "review" ? "Reviewer name" : draft.kind === "faq" ? "Question" : draft.kind === "result" ? "Student name" : draft.kind === "metric" ? "Metric label, such as Students passed" : draft.kind === "testimonial" ? "Student name or label" : "Title"}
                   <input value={draft.title} maxLength={100} required onChange={(event) => setDraft({ ...draft, title: event.target.value })} />
                 </label>}
-                {!["hero", "hero_mobile", "paper", "poster", "gallery", "video"].includes(draft.kind) && <label>
-                  {draft.kind === "faq" ? "Answer" : draft.kind === "review" ? "Exact review text" : draft.kind === "result" ? "Achievement note (optional)" : "Description"}
+                {!["hero", "hero_mobile", "paper", "poster", "gallery", "video", "review_summary"].includes(draft.kind) && <label>
+                  {draft.kind === "faq" ? "Answer" : draft.kind === "review" ? "Exact review text" : draft.kind === "result" ? "Achievement note (optional)" : draft.kind === "metric" ? "Verified period or basis" : draft.kind === "testimonial" ? "Exact testimonial text" : "Description"}
                   <textarea value={draft.description} maxLength={3000} required={draft.kind !== "result"} onChange={(event) => setDraft({ ...draft, description: event.target.value })} />
                 </label>}
+                {draft.kind === "metric" && <label>Verified student total
+                  <input type="number" min="0" max="99999" step="1" value={draft.result_score} onChange={(event) => setDraft({ ...draft, result_score: event.target.value })} />
+                </label>}
+                {draft.kind === "review_summary" && <div className="admin-paper-fields">
+                  <p>Copy the current rating and count from the Google listing. Update this snapshot whenever they change.</p>
+                  <label>Google rating<input type="number" min="0" max="5" step="0.1" value={draft.result_score} onChange={(event) => setDraft({ ...draft, result_score: event.target.value })} /></label>
+                  <label>Review count<input type="number" min="0" step="1" value={draft.result_total} onChange={(event) => setDraft({ ...draft, result_total: event.target.value })} /></label>
+                  <label>Checked on<input type="date" value={draft.description} onChange={(event) => setDraft({ ...draft, description: event.target.value })} /></label>
+                  <label>Google listing link (optional)<input type="url" value={draft.source_url || ""} onChange={(event) => setDraft({ ...draft, source_url: event.target.value })} /></label>
+                </div>}
                 {draft.kind === "result" && <label>Avatar style
                   <select value={draft.gender} required onChange={(event) => setDraft({ ...draft, gender: event.target.value })}>
                     <option value="">Choose an avatar</option><option value="male">Male</option><option value="female">Female</option>
@@ -395,7 +419,7 @@ export default function Admin({ content, pageEdits, theme }) {
                   <label>Rating<select value={draft.rating || 5} onChange={(event) => setDraft({ ...draft, rating: Number(event.target.value) })}>{[5, 4, 3, 2, 1].map((value) => <option key={value} value={value}>{value} stars</option>)}</select></label>
                   <label>Original review link (optional)<input type="url" value={draft.source_url || ""} onChange={(event) => setDraft({ ...draft, source_url: event.target.value })} /></label>
                 </div>}
-                {draft.kind === "faq" && <label>Display order (lower numbers appear first)
+                {["faq", "review", "why_feature", "metric", "testimonial"].includes(draft.kind) && <label>Display order (lower numbers appear first)
                   <input type="number" min="0" max="999" value={draft.sort_order || 0} onChange={(event) => setDraft({ ...draft, sort_order: Number(event.target.value) })} />
                 </label>}
                 {draft.kind === "paper" && <div className="admin-paper-fields">
@@ -403,19 +427,19 @@ export default function Admin({ content, pageEdits, theme }) {
                   <label>Class<select required value={draft.class_level} onChange={(event) => setDraft({ ...draft, class_level: event.target.value })}><option value="">Choose class</option>{["3", "4", "5", "6", "7", "8", "9", "10", "Inter 1st", "Inter 2nd"].map((value) => <option key={value}>{value}</option>)}</select></label>
                   <label>Subject<input required value={draft.subject} onChange={(event) => setDraft({ ...draft, subject: event.target.value })} /></label>
                 </div>}
-                {draft.kind === "video" && <label>YouTube link (or upload MP4)
+                {["video", "testimonial"].includes(draft.kind) && <label>{draft.kind === "testimonial" ? "Testimonial video link (optional)" : "YouTube link (or upload MP4)"}
                   <input type="url" value={draft.image_url || ""} onChange={(event) => setDraft({ ...draft, image_url: event.target.value })} placeholder="https://www.youtube.com/watch?v=..." />
                 </label>}
-                {["hero", "hero_mobile", "poster", "gallery", "paper", "video"].includes(draft.kind) && <label>
-                  {draft.kind === "paper" ? "Question paper PDF" : draft.kind === "video" ? "MP4 video (optional if using a link)" : "Image"}
-                  <input name="media" type="file" accept={draft.kind === "paper" ? "application/pdf" : draft.kind === "video" ? "video/mp4" : "image/jpeg,image/png,image/webp"} />
+                {["hero", "hero_mobile", "poster", "gallery", "paper", "video", "testimonial"].includes(draft.kind) && <label>
+                  {draft.kind === "paper" ? "Question paper PDF" : ["video", "testimonial"].includes(draft.kind) ? "MP4 video (optional if using a link)" : "Image"}
+                  <input name="media" type="file" accept={draft.kind === "paper" ? "application/pdf" : ["video", "testimonial"].includes(draft.kind) ? "video/mp4" : "image/jpeg,image/png,image/webp"} />
                 </label>}
                 {draft.image_url && <a href={draft.image_url} target="_blank" rel="noopener noreferrer">View current image</a>}
                 <label className="checkbox-label">
                   <input type="checkbox" checked={draft.published} onChange={(event) => setDraft({ ...draft, published: event.target.checked })} />
                   Publish on site
                 </label>
-                {draft.published && (draft.kind === "result" || draft.kind === "review") && <label className="checkbox-label">
+                {draft.published && ["result", "review", "metric", "testimonial", "review_summary"].includes(draft.kind) && <label className="checkbox-label">
                   <input type="checkbox" name="consent" required />
                   I have permission to publish this content.
                 </label>}

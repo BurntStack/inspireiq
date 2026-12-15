@@ -30,6 +30,24 @@ const photos = [
     alt: "Students working in notebooks while seated on an outdoor terrace at Inspire",
     source: "https://maps.app.goo.gl/hS3LPoZiPXGovfJW6",
   },
+  {
+    src: "/assets/small-group-learning.jpg",
+    title: "Notebook guidance",
+    category: "Notebook practice",
+    alt: "Students working through notebooks together at a study table",
+  },
+  {
+    src: "/assets/classroom-mentor.jpg",
+    title: "Guided written work",
+    category: "Notebook practice",
+    alt: "A teacher helping students with written exercises and notebooks",
+  },
+  {
+    src: "/assets/outdoor-study.jpg",
+    title: "Outdoor learning",
+    category: "Study activities",
+    alt: "Students reading and writing during an outdoor study session",
+  },
 ];
 
 export function GallerySection({ preview = false, extraPhotos = [] }) {
@@ -37,7 +55,7 @@ export function GallerySection({ preview = false, extraPhotos = [] }) {
   const [active, setActive] = useState(null);
   const allPhotos = [...extraPhotos.map((item) => ({ src: item.image_url, title: item.title, category: "Inspire photos", alt: item.description || item.title })), ...photos];
   const rows = preview
-    ? allPhotos.slice(0, 3)
+    ? allPhotos.slice(0, 6)
     : allPhotos.filter(
         (photo) => filter === "All photos" || photo.category === filter,
       );
@@ -69,6 +87,7 @@ export function GallerySection({ preview = false, extraPhotos = [] }) {
               "Learning spaces",
               "Teaching",
               "Study activities",
+              "Notebook practice",
               "Inspire photos",
             ]}
             value={filter}
