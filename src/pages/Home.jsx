@@ -27,7 +27,7 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
           <div className="hero-copy">
             <div className="eyebrow hero-location-badge">
               <span className="hero-location-spark" aria-hidden="true">✦</span>
-              <span>HOME-BASED TUITION</span>
+              <span> Education Institution (Tuition Centre)</span>
               <span className="hero-location-name">EAST MARREDPALLY</span>
             </div>
             <h1>

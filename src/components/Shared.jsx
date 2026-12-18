@@ -43,7 +43,7 @@ export function Header({ onEnquire, latestPaper }) {
         <button type="button" aria-label="Dismiss paper notice" onClick={() => setNoticeDismissed(true)}>×</button>
       </div>}
       <div className="top">
-        Inspire Educational Institutions · Learn to Lead since 2013{" "}
+        Inspire Educational Institutions ·  Education Institution (Tuition Centre) since 2013{" "}
         <a href="tel:+919912342261">Call: 9912342261</a>
       </div>
       <header
@@ -60,7 +60,7 @@ export function Header({ onEnquire, latestPaper }) {
             <img className="logo-image logo-image--light" src="/assets/inspire-logo-light.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2094" height="751" />
             <img className="logo-image logo-image--dark" src="/assets/inspire-logo-dark.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2095" height="751" />
           </span>
-          <span className="logo-tagline">Learn to Lead · Since 2013</span>
+          <span className="logo-tagline"> Education Institution (Tuition Centre) 2013</span>
         </Link>
         <nav
           id="primary-nav"

@@ -22,7 +22,7 @@ const Admin = lazy(() => import("./components/Admin.jsx"));
 
 const metadata = {
   "/": [
-    "Home Tuition in East Marredpally",
+    " Education Institution (Tuition Centre) in East Marredpally",
     "Personal guidance, strong fundamentals, and regular practice for Classes 3–10 and Intermediate at Inspire Educational Institutions.",
   ],
   "/why-inspire": [
