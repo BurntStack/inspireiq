@@ -26,7 +26,7 @@ const metadata = {
     "Personal guidance, strong fundamentals, and regular practice for Classes 3–10 and Intermediate at Inspire Educational Institutions.",
   ],
   "/why-inspire": [
-    "Why Inspire?",
+    "Why Parents Choose Inspire",
     "Discover Inspire's approach to personal attention, strong fundamentals, regular practice, and small group learning.",
   ],
   "/classes": [
@@ -38,8 +38,8 @@ const metadata = {
     "Browse Inspire practice resources and approved question papers by board, class, subject, and resource type.",
   ],
   "/results": [
-    "Student Results & Academic Progress",
-    "Explore approved student achievements shared by Inspire families.",
+    "Inspire Programme",
+    "Explore the Inspire Programme's teaching methods, practice routine, schedule, and student progress.",
   ],
   "/reviews": [
     "Reviews",

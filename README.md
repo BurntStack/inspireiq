@@ -53,9 +53,9 @@ Update `public/assets/` for React public media. The CSS hero background uses `/a
 
 ## Google reviews
 
-The public listing for **Inspire Educational Institutions (Tuition Centre)** was checked on **6 December 2026**: **4.9/5 from 123 reviews**. The site keeps four sourced excerpts as its fallback until the owner publishes more approved reviews through admin. The carousel supports up to ten distinct reviews, with owner-selected reviews ordered first.
+The public listing for **Inspire Educational Institutions (Tuition Centre)** was checked on **6 December 2026**: **4.9/5 from 123 reviews**. The site keeps four sourced excerpts as its fallback until the owner publishes more approved reviews through admin. The carousel supports up to fourteen distinct reviews, with owner-selected reviews ordered first.
 
-Cards show short excerpts, original reviewer display names, ratings, dates, and individual source links. The rating and review count are a dated snapshot. Admin can update the rating, count, checked date, and review selection/order through **Website content**. Automatic Google updates require separate API credentials and integration: Place Details returns rating/count but only up to five reviews; Business Profile review listing requires authorized business access. No extra Google reviews should be invented to fill ten slots.
+Cards show short excerpts, original reviewer display names, ratings, dates, and individual source links. The rating and review count are a dated snapshot. Admin can update the rating, count, checked date, and review selection/order through **Website content**. Automatic Google updates require separate API credentials and integration: Place Details returns rating/count but only up to five reviews; Business Profile review listing requires authorized business access. No extra Google reviews should be invented to fill fourteen slots.
 
 Cards move continuously in a loop with no visible scrollbar. The Pause button, keyboard focus, and touch stop autoplay. Reduced-motion preferences are respected.
 

@@ -42,7 +42,7 @@ export default function Reviews({ preview = false, extraReviews = [], summary })
       manual: !item.source_url,
     }));
   const selectedUrls = new Set(selected.map((item) => item.url).filter(Boolean));
-  const rows = [...selected, ...google.reviews.filter((review) => !selectedUrls.has(review.url))].slice(0, 10);
+  const rows = [...selected, ...google.reviews.filter((review) => !selectedUrls.has(review.url))].slice(0, 14);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const change = () => setReduced(media.matches);

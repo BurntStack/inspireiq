@@ -4,13 +4,14 @@ export const studentClasses = [
   ...Array.from({ length: 8 }, (_, index) => `Class ${index + 3}`),
   "Inter 1st year",
   "Inter 2nd year",
+  "MEC",
   "Other",
 ];
 
 export const subjects = [
   "All Subjects", "Mathematics", "Science", "English", "Physics",
   "Chemistry", "Biology", "Social Studies", "Telugu", "Hindi",
-  "MPC", "BiPC", "CEC", "Other",
+  "MPC", "BiPC", "CEC", "MEC", "Other",
 ];
 
 export const preferredTimes = [...batchSchedule.map((batch) => batch.option), "Call to discuss"];

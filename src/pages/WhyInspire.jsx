@@ -33,10 +33,26 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
   return (
     <>
       <PageHero
-        label="Why Inspire?"
-        title="Why Inspire?"
+        label="Why Parents Choose Inspire"
+        title="Why Parents Choose Inspire"
+        className="why-page-hero"
         intro="A welcoming place to ask questions, understand concepts, and build confidence through steady practice."
       />
+      <section className="section cream" id="why-us">
+        <div className="wrap">
+          <SectionHeading kicker="WHY INSPIRE" title={<>Inspire is a better way<br /><em>to learn.</em></>}>
+            A calm learning environment, clear explanations, and consistent practice support every stage of the learning journey.
+          </SectionHeading>
+          <div className="features">
+            {teachingFeatures.map((item, index) => <article key={item.title} id={[
+              "personal-attention", "learning-environment", "subject-wise-teaching", "chapter-tests", "practice", "exam-preparation",
+            ][index]}>
+              <i aria-hidden="true">{["◉", "◇", "✦", "▤", "◎", "⌖"][index % 6]}</i>
+              <h3>{item.title}</h3><p>{item.description}</p>
+            </article>)}
+          </div>
+        </div>
+      </section>
       <section className="section why-intro">
         <div className="wrap split">
           <div>
@@ -54,26 +70,11 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
           </figure>
         </div>
       </section>
-      <section className="section cream" id="why-us">
-        <div className="wrap">
-          <SectionHeading kicker="WHY CHOOSE INSPIRE" title={<>A better way<br /><em>to learn.</em></>}>
-            A calm learning environment, clear explanations, and consistent practice support every stage of the learning journey.
-          </SectionHeading>
-          <div className="features">
-            {teachingFeatures.map((item, index) => <article key={item.title} id={[
-              "personal-attention", "learning-environment", "subject-wise-teaching", "chapter-tests", "practice", "exam-preparation",
-            ][index]}>
-              <i aria-hidden="true">{["◉", "◇", "✦", "▤", "◎", "⌖"][index % 6]}</i>
-              <h3>{item.title}</h3><p>{item.description}</p>
-            </article>)}
-          </div>
-        </div>
-      </section>
       <section className="section">
         <div className="wrap">
           <div className="split">
             <figure className="about-photo">
-              <img src="/assets/inspire-study-session.jpg" alt={reference.teacher.photoAlt} loading="lazy" />
+              <img src="/assets/outdoor-study.jpg" alt="Students learning together outdoors" loading="lazy" />
               <figcaption>Study session at Inspire Educational Institutions</figcaption>
             </figure>
             <div>
@@ -110,7 +111,7 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
           <div className="why-programmes">
             <Link to="/classes#primary-tuition">All subjects <strong>Classes 3–8</strong><span>Explore classes →</span></Link>
             <Link to="/classes#middle-high-tuition">Maths · Science · Social <strong>Classes 9–10</strong><span>Explore classes →</span></Link>
-            <Link to="/classes#intermediate">Intermediate <strong>MPC · BiPC · CEC</strong><span>Explore classes →</span></Link>
+            <Link to="/classes#intermediate">Intermediate <strong>MPC · BiPC · CEC · MEC</strong><span>Explore classes →</span></Link>
           </div>
         </div>
       </section>

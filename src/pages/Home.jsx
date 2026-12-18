@@ -10,9 +10,9 @@ import { batchSchedule, weeklySubjectSchedule } from "../data/schedule.js";
 import { faqsForPage } from "../lib/faqs.js";
 export default function Home({ onEnquire, results, reviews, reviewSummary, metrics = [], testimonials = [], heroImage, heroMobileImage, highlights = [], gallery = [], faqs = [] }) {
   const [heroOption, setHeroOption] = useState(0);
-  const heroPhotos = [heroImage || "/assets/small-group-learning.jpg", "/assets/hero-reference.jpg"];
+  const heroPhotos = ["/assets/hero-reference.jpg", heroImage || "/assets/small-group-learning.jpg"];
   const activeHeroPhoto = heroPhotos[heroOption];
-  const activeMobilePhoto = heroOption === 0 ? heroMobileImage || activeHeroPhoto : activeHeroPhoto;
+  const activeMobilePhoto = heroOption === 0 ? activeHeroPhoto : heroMobileImage || activeHeroPhoto;
   return (
     <>
       <section
@@ -64,13 +64,13 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
               </div>
               <div>
                 <b>{"Inter"}</b>
-                <span>{"MPC · BiPC · CEC"}</span>
+                <span>{"MPC · BiPC · CEC · MEC"}</span>
               </div>
             </div>
           </div>
           <div className="hero-art hero-reference">
             <img
-              src="/assets/hero-reference.jpg"
+              src={activeHeroPhoto}
               alt="Students learning together at Inspire"
               fetchPriority="high"
             />
@@ -193,13 +193,14 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
               <h3>{"Intermediate"}</h3>
               <p>
                 {
-                  "Stream-focused guidance for MPC, BiPC and CEC. Ask about current subjects and batch availability."
+                  "Stream-focused guidance for MPC, BiPC, CEC and MEC. Ask about current subjects and batch availability."
                 }
               </p>
               <div className="tags">
                 <span>{"MPC"}</span>
                 <span>{"BiPC"}</span>
                 <span>{"CEC"}</span>
+                <span>{"MEC"}</span>
               </div>
               <button onClick={() => onEnquire()}>{"Enquire now"}</button>
             </article>
@@ -415,11 +416,15 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
             </p>
           </div>
           <div className="subject-flash-grid">
-            {["Maths", "Science", "Social", "Hindi", "English", "Telugu", "MPC", "BiPC", "CEC"].map((subject) => (
+            {["Maths", "Science", "Social", "Hindi", "English", "Telugu", "MPC", "BiPC", "CEC", "MEC"].map((subject) => (
               <Link key={subject} to={`/study-materials?subject=${encodeURIComponent(subject)}`}>
                 <span aria-hidden="true">✦</span><strong>{subject}</strong><small>Explore papers →</small>
               </Link>
             ))}
+          </div>
+          <div className="home-study-quick">
+            <strong>Quick access by board</strong>
+            <div>{["ICSE", "CBSE", "SSC", "Cambridge", "Intermediate"].map((board) => <Link key={board} to={`/study-materials?board=${encodeURIComponent(board)}`}>{board}</Link>)}</div>
           </div>
           <div className="centerbtn">
             <Link className="button outline" to="/study-materials">

@@ -3,9 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import practiceResources from "../data/study-materials.json";
 import { CTA, Dialog, PageHero, SectionHeading } from "../components/Shared.jsx";
 
-const schoolClasses = ["3", "4", "5", "6", "7", "8", "9", "10", "Inter 1st", "Inter 2nd"];
+const schoolClasses = ["3", "4", "5", "6", "7", "8", "9", "10", "Inter 1st", "Inter 2nd", "MEC"];
 const sampleBoard = "Board not specified";
-const subjectNames = ["Mathematics", "Science", "Social Studies", "English", "Hindi", "Telugu", "Physics", "Chemistry", "Biology", "MPC", "BiPC", "CEC"];
+const subjectNames = ["Mathematics", "Science", "Social Studies", "English", "Hindi", "Telugu", "Physics", "Chemistry", "Biology", "MPC", "BiPC", "CEC", "MEC"];
 const aliases = { Maths: "Mathematics", Social: "Social Studies" };
 
 function practiceClass(item) {
@@ -40,7 +40,7 @@ export default function Materials({ onEnquire, papers = [], contentError = "" })
     sample: true,
   }));
   const all = [...uploaded, ...local];
-  const boardOptions = [...new Set(["SSC", "CBSE", "ICSE", sampleBoard, ...all.map((item) => item.board)])];
+  const boardOptions = [...new Set(["ICSE", "CBSE", "SSC", "Cambridge", "Intermediate", sampleBoard, ...all.map((item) => item.board)])];
   const subjectOptions = [...new Set([...subjectNames, ...all.map((item) => item.subject)])].sort();
   const typeOptions = [...new Set(all.map((item) => item.type))].sort();
   const board = boardOptions.includes(params.get("board")) ? params.get("board") : "";
@@ -70,13 +70,19 @@ export default function Materials({ onEnquire, papers = [], contentError = "" })
       <div className="wrap">
         <SectionHeading kicker="LEARN BEYOND THE CLASSROOM" title={<>Find the right <em>practice.</em></>}>Use any filter in any order. Your choices stay in the page link.</SectionHeading>
         {contentError && <p role="alert" className="material-alert">Published question papers are temporarily unavailable. Local practice resources remain available.</p>}
-        <div className="paper-shortcuts" aria-label="Popular classes">
-          <span>Quick access</span>
-          {["10", "Inter 1st", "Inter 2nd"].map((value) => <button type="button" key={value} aria-pressed={level === value} onClick={() => choose("class", value === level ? "" : value)}>{value === "10" ? "Class 10" : value}</button>)}
+        <div className="material-quick-access" aria-label="Quick access to study materials">
+          <div className="paper-shortcuts" aria-label="Browse by board">
+            <span>Study by board</span>
+            {["ICSE", "CBSE", "SSC", "Cambridge", "Intermediate"].map((value) => <button type="button" key={value} aria-pressed={board === value} onClick={() => choose("board", value === board ? "" : value)}>{value}</button>)}
+          </div>
+          <div className="paper-shortcuts" aria-label="Browse by class or stream">
+            <span>Study by class or stream</span>
+            {["10", "Inter 1st", "Inter 2nd", "MEC"].map((value) => <button type="button" key={value} aria-pressed={level === value} onClick={() => choose("class", value === level ? "" : value)}>{value === "10" ? "Class 10" : value}</button>)}
+          </div>
         </div>
         <div className="paper-picker material-picker">
           <label>Board<select aria-label="Board" value={board} onChange={(event) => choose("board", event.target.value)}><option value="">All boards</option>{boardOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
-          <label>Class<select aria-label="Class" value={level} onChange={(event) => choose("class", event.target.value)}><option value="">All classes</option>{schoolClasses.map((value) => <option key={value} value={value}>{value.startsWith("Inter") ? value : `Class ${value}`}</option>)}</select></label>
+          <label>Class<select aria-label="Class" value={level} onChange={(event) => choose("class", event.target.value)}><option value="">All classes</option>{schoolClasses.map((value) => <option key={value} value={value}>{value.startsWith("Inter") || value === "MEC" ? value : `Class ${value}`}</option>)}</select></label>
           <label>Subject<select aria-label="Subject" value={subject} onChange={(event) => choose("subject", event.target.value)}><option value="">All subjects</option>{subjectOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
           <label>Resource type<select aria-label="Resource type" value={type} onChange={(event) => choose("type", event.target.value)}><option value="">All types</option>{typeOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
           <label className="material-search">Search<input aria-label="Search" type="search" value={search} maxLength={100} placeholder="Topic or chapter" onChange={(event) => choose("search", event.target.value)} /></label>

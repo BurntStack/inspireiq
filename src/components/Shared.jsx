@@ -8,9 +8,9 @@ import { formatIndianMobile, preferredTimes, studentClasses, subjects, weeklySub
 export const navItems = [
   ["/", "Home"],
   ["/why-inspire", "Why Inspire?"],
+  ["/results", "Inspire Programme"],
   ["/classes", "Classes"],
   ["/study-materials", "Study Materials"],
-  ["/results", "Results"],
   ["/reviews", "Reviews"],
   ["/gallery", "Gallery"],
   ["/contact", "Contact"],
@@ -155,7 +155,7 @@ export function Footer({ onEnquire, showContactControls = true }) {
   );
 }
 
-export function PageHero({ title, intro, label, className = "" }) {
+export function PageHero({ title, intro, label, className = "", headingLevel = 1 }) {
   return (
     <section className={`section page-hero ${className}`.trim()}>
       <div className="wrap">
@@ -167,7 +167,7 @@ export function PageHero({ title, intro, label, className = "" }) {
         <div className="kicker">
           INSPIRE EDUCATIONAL INSTITUTIONS · LEARN TO LEAD
         </div>
-        <h1>{title}</h1>
+        {headingLevel === 2 ? <h2>{title}</h2> : <h1>{title}</h1>}
         <p>{intro}</p>
       </div>
     </section>

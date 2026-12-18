@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import reference from "../data/reference.json";
 import StudentAvatar from "../components/StudentAvatar.jsx";
+import ProgrammeStory from "./ProgrammeStory.jsx";
 import { batchSchedule, weeklySubjectSchedule } from "../data/schedule.js";
 import {
   CTA,
@@ -55,7 +56,7 @@ export function Classes({ onEnquire, faqs = [] }) {
     {
       id: "intermediate",
       title: "Intermediate Tuition",
-      subtitle: "MPC · BiPC · CEC",
+      subtitle: "MPC · BiPC · CEC · MEC",
       description: "Stream-focused guidance and practice for Intermediate students.",
     },
   ];
@@ -202,7 +203,7 @@ export function ResultsSection({ preview = false, published = [], metrics = [], 
               : <a href={item.image_url} target="_blank" rel="noopener noreferrer">Watch testimonial video</a>)}
           </article>)}</div>
         </div>}
-        {preview && <div className="centerbtn"><Link className="button outline" to="/results">View student achievements</Link></div>}
+        {preview && <div className="centerbtn"><Link className="button outline" to="/results">Explore Inspire Programme</Link></div>}
       </div>
     </section>
   );
@@ -210,7 +211,8 @@ export function ResultsSection({ preview = false, published = [], metrics = [], 
 
 export function Results({ onEnquire, published, metrics = [], testimonials = [] }) {
   return <>
-    <PageHero title="Student Results" intro="Approved student achievements shared by Inspire." />
+    <ProgrammeStory />
+    <PageHero headingLevel={2} label="Inspire Programme" title="Inspire Programme" intro="The teaching approach, weekly rhythm and progress behind every learning journey." />
     <ResultsSection published={published} metrics={metrics} testimonials={testimonials} />
     <CTA onEnquire={onEnquire} />
   </>;
