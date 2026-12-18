@@ -55,11 +55,12 @@ export function Header({ onEnquire, latestPaper }) {
           }
         }}
       >
-        <Link className="logo" to="/" aria-label="Inspire home">
+        <Link className="logo" to="/" aria-label="Inspire Educational Institutions, Learn to Lead — home">
           <span className="logo-crop">
             <img className="logo-image logo-image--light" src="/assets/inspire-logo-light.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2094" height="751" />
             <img className="logo-image logo-image--dark" src="/assets/inspire-logo-dark.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2095" height="751" />
           </span>
+          <span className="logo-tagline">Learn to Lead · Since 2013</span>
         </Link>
         <nav
           id="primary-nav"
