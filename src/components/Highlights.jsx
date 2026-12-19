@@ -11,7 +11,7 @@ export default function Highlights({ items = [] }) {
     <section className="section" id="why">
       <div className="wrap">
         <div className="sectiontop">
-          <div><div className="kicker">THE INSPIRE EXPERIENCE</div><h2>Why families <em>choose Inspire.</em></h2></div>
+          <div><div className="kicker">THE INSPIRE EXPERIENCE</div><h2>Why parents <em>choose Inspire.</em></h2></div>
           <p>Three simple commitments guide how we teach.</p>
         </div>
         <div className="highlight-list">

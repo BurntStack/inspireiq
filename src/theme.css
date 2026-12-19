@@ -600,3 +600,63 @@ html[data-theme="dark"] .admin-page select option,
 html[data-theme="dark"] .admin-page select optgroup { background: #191a1d; color: #f3f3f4; }
 @media (max-width: 800px) and (min-width: 481px) { .site-header nav { top: 78px; } }
 @media (max-width: 480px) { .site-header nav { top: 72px; } }
+/* Spacious navigation and uncropped classroom banners. */
+.site-header { height: 108px; padding-inline: clamp(20px, 3vw, 64px); gap: 24px; }
+.site-header .logo { min-width: 250px; flex-shrink: 0; }
+.site-header .logo-crop { width: 250px; }
+.site-header .logo-tagline { font-size: 11px; letter-spacing: .02em; }
+.site-header nav { margin-left: auto; gap: clamp(12px, 1.3vw, 25px); }
+.site-header nav a { font-size: clamp(14px, 1.02vw, 17px); }
+html .hero { background: #091d43 !important; }
+.hero { isolation: isolate; }
+.hero-framed-photo { position: absolute; right: 0; top: 0; width: 70%; height: calc(100% - 48px); object-fit: contain; object-position: right center; }
+.hero::before, .photo-banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #091d43 0%, #091d43f5 25%, #091d43a8 43%, transparent 70%); pointer-events: none; z-index: 1; }
+.hero-framed-photo { z-index: 0; }
+html .page-hero.photo-banner { position: relative; isolation: isolate; overflow: hidden; min-height: 540px; display: flex; align-items: center; background: #091d43; padding-block: 80px; }
+.banner-photo { position: absolute; inset: 0 0 0 auto; width: 72%; height: 100%; object-fit: contain; object-position: right center; }
+.photo-banner > .wrap { position: relative; z-index: 2; width: 100%; }
+.photo-banner h1, .photo-banner p { max-width: 580px; }
+.photo-banner .breadcrumb, .photo-banner .breadcrumb a { color: #fff; }
+.photo-banner .kicker { max-width: 520px; }
+.programme-method-table { margin-bottom: 90px; overflow-x: auto; border-radius: 16px; background: #fffaf2; color: #172b47; }
+.programme-method-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.programme-method-table caption { padding: 24px; color: #172b47; font: 700 1.6rem Outfit, sans-serif; }
+.programme-method-table th, .programme-method-table td { padding: 20px; text-align: left; vertical-align: top; border: 1px solid #e8d5c3; line-height: 1.6; }
+.programme-method-table th { background: #fbe9d8; }
+.programme-story-copy ol, .programme-story-copy ul { padding-left: 24px; color: #263b55; font-size: 1.05rem; line-height: 1.7; }
+.programme-story-copy li + li { margin-top: 12px; }
+.programme-story-card { top: 124px; }
+@media (max-width: 1250px) {
+  .site-header { height: 94px; gap: 16px; }
+  .site-header .logo { min-width: 220px; }
+  .site-header .logo-crop { width: 220px; }
+  .site-header nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 16px 24px; max-height: calc(100dvh - 130px); overflow: auto; background: #fff; box-shadow: 0 18px 30px #0003; }
+  .site-header nav.open { display: flex; }
+  .site-header nav a { padding: 12px; font-size: 1rem; }
+  .site-header nav a.active::after { display: none; }
+  .site-header .navcta { display: none; }
+  .site-header #menu { display: block; min-width: 44px; min-height: 44px; margin-left: auto; }
+  .mobile-enquire { display: flex; }
+}
+@media (max-width: 800px) {
+  .site-header { height: 88px; padding-inline: 18px; }
+  .site-header .logo { min-width: 200px; }
+  .site-header .logo-crop { width: 200px; }
+  .hero { display: flex; flex-direction: column; min-height: 0; }
+  .hero .hero-grid { order: 0; min-height: 0; padding-block: 40px; }
+  .hero-framed-photo { position: relative; order: 1; width: 100%; height: auto; display: block; }
+  .hero .hero-footer { order: 2; }
+  .hero::before, .photo-banner::after { display: none; }
+  html .page-hero.photo-banner { display: flex; flex-direction: column; min-height: 0; padding: 0; }
+  .photo-banner > .wrap { order: 0; padding-block: 45px; }
+  .banner-photo { position: relative; order: 1; width: 100%; height: auto; max-height: 420px; object-fit: contain; }
+  .programme-story-card { position: relative; top: auto; }
+  .programme-method-table th, .programme-method-table td { padding: 12px; font-size: .88rem; overflow-wrap: anywhere; }
+}
+.hero-framed-photo img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: right center; }
+/* Display the Inspire mark without the separate anniversary badge. */
+.site-header .logo-crop { aspect-ratio: 1560 / 610; width: 220px; }
+.site-header .logo-crop img { width: 134.25%; }
+.site-header .logo { min-width: 220px; }
+@media (max-width: 1250px) { .site-header .logo-crop { width: 200px; } .site-header .logo { min-width: 200px; } }
+@media (max-width: 800px) { .site-header .logo-crop { width: 180px; } .site-header .logo { min-width: 180px; } }

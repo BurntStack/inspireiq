@@ -5,7 +5,7 @@ import Reviews from "../components/Reviews.jsx";
 import Highlights from "../components/Highlights.jsx";
 import { CTA } from "../components/Shared.jsx";
 import { GallerySection } from "./Gallery.jsx";
-import { ResultsSection, ContactDetails } from "./ContentPages.jsx";
+import { Boards, ResultsSection, ContactDetails } from "./ContentPages.jsx";
 import { batchSchedule, weeklySubjectSchedule } from "../data/schedule.js";
 import { faqsForPage } from "../lib/faqs.js";
 export default function Home({ onEnquire, results, reviews, reviewSummary, metrics = [], testimonials = [], heroImage, heroMobileImage, highlights = [], gallery = [], faqs = [] }) {
@@ -23,6 +23,7 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
           "--hero-photo-mobile": `url("${activeMobilePhoto.replaceAll('"', "%22")}")`,
         }}
       >
+        <picture className="hero-framed-photo">{activeMobilePhoto !== activeHeroPhoto && <source media="(max-width: 800px)" srcSet={activeMobilePhoto} />}<img key={activeHeroPhoto} src={activeHeroPhoto} alt="Students learning together at Inspire" fetchPriority="high" /></picture>
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <div className="eyebrow hero-location-badge">
@@ -68,47 +69,7 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
               </div>
             </div>
           </div>
-          <div className="hero-art hero-reference">
-            <img
-              src={activeHeroPhoto}
-              alt="Students learning together at Inspire"
-              fetchPriority="high"
-            />
-            <div className="hero-caption">{"Personal guidance since 2013"}</div>
-            <div className="art-card">
-              <div className="art-top">
-                {"THE INSPIRE WAY "}
-                <span>{"LEARN TO LEAD ✦"}</span>
-              </div>
-              <div className="rings">
-                <div className="ring one"></div>
-                <div className="ring two"></div>
-                <div className="star">
-                  <img
-                    src="/assets/classroom-mentor.jpg"
-                    alt="Inspire mentor guiding students through their studies"
-                  />
-                </div>
-                <span className="pill p1">{"Learn"}</span>
-                <span className="pill p2">{"Practice"}</span>
-                <span className="pill p3">{"Grow"}</span>
-              </div>
-              <div className="art-foot">
-                {"CONCEPTS FIRST "}
-                <b>{"Confidence follows."}</b>
-              </div>
-            </div>
-            <div className="since">
-              {"SINCE"}
-              <br />
-              <b>{"2013"}</b>
-            </div>
-            <div className="note">
-              {"✦ Small batches"}
-              <br />
-              <b>{"Personal attention"}</b>
-            </div>
-          </div>
+
         </div>
         <div className="hero-footer">
           <span>SCROLL TO EXPLORE ↓ PERSONAL LEARNING. REAL PROGRESS.</span>
@@ -205,85 +166,7 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
               <button onClick={() => onEnquire()}>{"Enquire now"}</button>
             </article>
           </div>
-          <div className="boards board-strip" aria-label="Education boards">
-            <h3>{"Boards & programmes"}</h3>
-            <div className="board-tiles">
-              <div className="board-tile">
-                <div className="board-mark">
-                  <img
-                    src="/assets/boards/cbse.png"
-                    alt="Central Board of Secondary Education emblem"
-                    width="120"
-                    height="90"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <strong>{"CBSE"}</strong>
-                <span>{"Central Board"}</span>
-              </div>
-              <div className="board-tile">
-                <div className="board-mark">
-                  <img
-                    src="/assets/boards/icse.png"
-                    alt="Council for the Indian School Certificate Examinations emblem"
-                    width="120"
-                    height="90"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <strong>{"ICSE"}</strong>
-                <span>{"CISCE"}</span>
-              </div>
-              <div className="board-tile">
-                <div className="board-mark">
-                  <img
-                    src="/assets/boards/telangana-inter.png"
-                    alt="Telangana Board of Intermediate Education emblem"
-                    width="120"
-                    height="90"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <strong>{"SSC"}</strong>
-                <span>{"State board"}</span>
-              </div>
-              <div className="board-tile">
-                <div className="board-mark">
-                  <img
-                    src="/assets/boards/cambridge.svg"
-                    alt="University of Cambridge crest"
-                    width="120"
-                    height="90"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <strong>{"Cambridge"}</strong>
-                <span>{"International"}</span>
-              </div>
-              <div className="board-tile">
-                <div className="board-mark">
-                  <img
-                    src="/assets/boards/ib.svg"
-                    alt="International Baccalaureate logo"
-                    width="120"
-                    height="90"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </div>
-                <strong>{"IB"}</strong>
-                <span>{"International Baccalaureate"}</span>
-              </div>
-            </div>
-            <p className="board-note">
-              {"Explore board options and ask about the right class. "}
-              <a href="/assets/boards/SOURCES.txt">{"Logo credits"}</a>
-            </p>
-          </div>
+          <Boards />
         </div>
       </section>
 
@@ -416,7 +299,7 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
             </p>
           </div>
           <div className="subject-flash-grid">
-            {["Maths", "Science", "Social", "Hindi", "English", "Telugu", "MPC", "BiPC", "CEC", "MEC"].map((subject) => (
+            {["Maths", "Science", "Social", "English", "Hindi", "Telugu", "MPC", "BiPC", "CEC", "MEC"].map((subject) => (
               <Link key={subject} to={`/study-materials?subject=${encodeURIComponent(subject)}`}>
                 <span aria-hidden="true">✦</span><strong>{subject}</strong><small>Explore papers →</small>
               </Link>
@@ -424,7 +307,7 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
           </div>
           <div className="home-study-quick">
             <strong>Quick access by board</strong>
-            <div>{["ICSE", "CBSE", "SSC", "Cambridge", "Intermediate"].map((board) => <Link key={board} to={`/study-materials?board=${encodeURIComponent(board)}`}>{board}</Link>)}</div>
+            <div>{["CBSE", "SSC", "ICSE", "Cambridge", "Intermediate"].map((board) => <Link key={board} to={`/study-materials?board=${encodeURIComponent(board)}`}>{board}</Link>)}</div>
           </div>
           <div className="centerbtn">
             <Link className="button outline" to="/study-materials">

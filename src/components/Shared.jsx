@@ -43,7 +43,7 @@ export function Header({ onEnquire, latestPaper }) {
         <button type="button" aria-label="Dismiss paper notice" onClick={() => setNoticeDismissed(true)}>×</button>
       </div>}
       <div className="top">
-        Inspire Educational Institutions ·  Education Institution (Tuition Centre) since 2013{" "}
+        Inspire Educational Institutions ·  Education Institution (Tuition Centre){" "}
         <a href="tel:+919912342261">Call: 9912342261</a>
       </div>
       <header
@@ -57,10 +57,10 @@ export function Header({ onEnquire, latestPaper }) {
       >
         <Link className="logo" to="/" aria-label="Inspire Educational Institutions, Learn to Lead — home">
           <span className="logo-crop">
-            <img className="logo-image logo-image--light" src="/assets/inspire-logo-light.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2094" height="751" />
-            <img className="logo-image logo-image--dark" src="/assets/inspire-logo-dark.png" alt="Inspire Educational Institutions — Learn to Lead, Since 2013" width="2095" height="751" />
+            <img className="logo-image logo-image--light" src="/assets/inspire-logo-light.png" alt="Inspire Educational Institutions — Learn to Lead" width="2094" height="751" />
+            <img className="logo-image logo-image--dark" src="/assets/inspire-logo-dark.png" alt="Inspire Educational Institutions — Learn to Lead" width="2095" height="751" />
           </span>
-          <span className="logo-tagline"> Education Institution (Tuition Centre) since2013</span>
+          <span className="logo-tagline"> Education Institution (Tuition Centre)</span>
         </Link>
         <nav
           id="primary-nav"
@@ -135,7 +135,7 @@ export function Footer({ onEnquire, showContactControls = true }) {
         </div>
         <div className="wrap footbottom">
           © {new Date().getFullYear()} Inspire Educational Institutions{" "}
-          <span>Learn to Lead · Since 2013</span>
+          <span>Learn to Lead ·</span>
         </div>
       </footer>
       {showContactControls && <>
@@ -157,8 +157,20 @@ export function Footer({ onEnquire, showContactControls = true }) {
 }
 
 export function PageHero({ title, intro, label, className = "", headingLevel = 1 }) {
+  const { pathname } = useLocation();
+  const photos = {
+    "/why-inspire": "why-parents-classroom.jpg",
+    "/classes": "classroom-mentor.jpg",
+    "/study-materials": "study-reference.jpg",
+    "/reviews": "outdoor-study.jpg",
+    "/gallery": "gallery/classroom.jpg",
+    "/contact": "inspire-study-session.jpg",
+    "/faq": "gallery/study-activities.jpg",
+  };
+  const photo = photos[pathname];
   return (
-    <section className={`section page-hero ${className}`.trim()}>
+    <section className={`section page-hero ${photo ? "photo-banner" : ""} ${className}`.trim()}>
+      {photo && <img className="banner-photo" src={`/assets/${photo}`} alt="Learning at Inspire Educational Institutions" fetchPriority="high" />}
       <div className="wrap">
         <div className="breadcrumb">
           <Link to="/">Home</Link>

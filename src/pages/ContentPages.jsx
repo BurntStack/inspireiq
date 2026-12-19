@@ -22,10 +22,10 @@ export function Boards() {
       <div className="board-tiles">
         {[
           ["cbse.png", "CBSE", "Central Board"],
-          ["icse.png", "ICSE", "CISCE"],
           ["telangana-inter.png", "SSC", "State board"],
+          ["icse.png", "ICSE", "CISCE"],
           ["cambridge.svg", "Cambridge", "International"],
-          ["ib.svg", "IB", "International Baccalaureate"],
+          ["telangana-inter.png", "Intermediate", "Intermediate Education"],
         ].map(([src, title, subtitle]) => (
           <div className="board-tile" key={title}>
             <div className="board-mark">

@@ -41,7 +41,7 @@ export function collectPageFields(main) {
       const node = walker.currentNode;
       const value = node.nodeValue || "";
       const original = node.__pageEditOriginal ?? value;
-      if (original.trim().length < 2 || node.parentElement?.closest("script, style, svg, noscript, [data-page-edit-block]")
+      if (original.trim().length < 2 || node.parentElement?.closest("script, style, svg, noscript, select, [data-page-edit-ignore], [data-page-edit-block]")
         || (section.id === "faq" && node.parentElement?.closest("details"))) continue;
       fields.push({
         key: `${sectionKey}/${pathFrom(section, node)}:text`,
@@ -52,6 +52,7 @@ export function collectPageFields(main) {
       });
     }
     for (const image of section.querySelectorAll("img")) {
+      if (image.closest("[data-page-edit-ignore]")) continue;
       if (section.id === "faq" && image.closest("details")) continue;
       const path = pathFrom(section, image);
       fields.push({

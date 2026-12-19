@@ -16,7 +16,7 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
     ...uploadedPosters,
     ...Array.from({ length: 9 }, (_, index) => ({
         id: `poster-${index}`,
-        title: `Inspire poster ${index + 1}`,
+        title: `Inspire brochure ${index + 1}`,
         image_url: `/assets/posters/poster-${String(index + 1).padStart(2, "0")}.jpg`,
       })),
   ];
@@ -117,7 +117,7 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
       </section>
       <section className="section cream" id="inspire-posters">
         <div className="wrap">
-          <SectionHeading kicker="FROM INSPIRE" title={<>Our posters <em>& updates.</em></>}>Browse the promotional material shared by Inspire.</SectionHeading>
+          <SectionHeading kicker="FROM INSPIRE" title={<>Our brochures <em>& updates.</em></>}>Browse the promotional material shared by Inspire.</SectionHeading>
           <div className="why-posters">
             {posters.map((poster) => (
               <a key={poster.id} href={poster.image_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${poster.title}`}>

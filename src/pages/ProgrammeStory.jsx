@@ -1,31 +1,15 @@
 import React, { useEffect, useRef } from "react";
 
+const methods = [
+  ["Reading the lesson concepts (as per subject)", "Understanding the topic", "Detailed explanation of topics/concepts if not understood", "Maths direct practice (from school homework) Advanced chapters will also be covered based on the child's interest"],
+  ["Learning Question & Answers", "Explanation of Q&A if not understood", "Chapter-end test after every lesson", "Written & Oral Tests (Compulsory)"],
+];
 const chapters = [
-  {
-    number: "01", label: "Start with understanding", title: "First, make sense of the lesson.",
-    text: "Students read the lesson concepts and work through the topic in their own words. When something is unclear, the teacher explains the idea in more detail before moving on.",
-    detail: "In Mathematics, practice can begin with school homework. Advanced chapters may be explored according to the child's interest.",
-  },
-  {
-    number: "02", label: "A second way to learn", title: "Questions turn learning into recall.",
-    text: "Students learn the lesson's questions and answers. If an answer is difficult to understand, it is explained step by step. Each lesson ends with a chapter test.",
-    detail: "The programme uses both concept-led explanation and question-and-answer practice according to the subject.",
-  },
-  {
-    number: "03", label: "Practice that stays", title: "Write it. Say it. Remember it.",
-    text: "Written and oral tests are a compulsory part of the routine. Regular revision helps students practise presenting answers, improve writing speed and build an exam-writing habit.",
-    detail: "The intended benefits include better time management, stronger retention during revision and less exam fear.",
-  },
-  {
-    number: "04", label: "A rhythm for the week", title: "Every subject gets its time.",
-    text: "Classes run Monday to Friday from 6:00 PM to 8:30 PM and Saturday from 5:00 PM to 7:00 PM. Social Studies, Mathematics and Science have regular weekday slots; languages receive focused time on Friday and Saturday.",
-    detail: "The subject plan may change to suit a child's interests and school timetable.",
-  },
-  {
-    number: "05", label: "Ready for school exams", title: "The plan follows the learner.",
-    text: "During exam periods, Inspire follows the school's exam timetable. Students can share marked answer scripts so the teacher can review presentation and give feedback.",
-    detail: "English, Hindi and Telugu sessions focus on reading, learning and writing practice.",
-  },
+  { number: "01", label: "Method of Explanation", title: "Method 1", points: methods[0], ordered: true },
+  { number: "02", label: "Method of Explanation", title: "Method 2", points: methods[1], ordered: true },
+  { number: "03", label: "Inspire Programme", title: "Benefits of the Programme", points: ["Improves time management skills.", "Enhances writing ability.", "Boosts speed and retention during revision.", "Builds exam-writing habit.", "Helps overcome exam fear."] },
+  { number: "04", label: "Class Timings", title: "Languages (Friday & Saturday)", text: "English, Hindi, and Telugu – Focus on reading, learning, and writing practice skills.", points: ["Monday to Friday:6:00 PM – 8:30 PM", "Saturday: 5:00 PM – 7:00 PM"] },
+  { number: "05", label: "Inspire Programme", title: "Notes", points: ["Subject schedule can be adjusted based on the child’s interest and school timetable.", "Explanations are learning-based for better understanding.", "During exam periods, the school’s exam timetable will be followed.", "If the child shares school exam answer scripts, we will analyze their presentation and provide feedback."] },
 ];
 
 export default function ProgrammeStory() {
@@ -53,19 +37,26 @@ export default function ProgrammeStory() {
       <p>Explore how lessons move from understanding to practice, revision and exam confidence.</p>
       <span aria-hidden="true">Scroll to explore ↓</span>
     </div>
+    <div className="wrap programme-method-table table-scroll">
+      <table>
+        <caption>Method of Explanation</caption>
+        <thead><tr><th scope="col">Method 1</th><th scope="col">Method 2</th></tr></thead>
+        <tbody>{methods[0].map((point, index) => <tr key={point}><td>{index + 1}. {point}</td><td>{index + 1}. {methods[1][index]}</td></tr>)}</tbody>
+      </table>
+    </div>
     <div className="wrap programme-story-stack">
       {chapters.map((chapter, index) => <article className="programme-story-card" key={chapter.number} style={{ "--card-index": index }}>
         <div className="programme-story-number">{chapter.number} <span>/ {chapters.length.toString().padStart(2, "0")}</span></div>
         <div className="programme-story-copy">
           <div className="kicker">{chapter.label}</div>
           <h2>{chapter.title}</h2>
-          <p>{chapter.text}</p>
-          <small>{chapter.detail}</small>
+          {chapter.text && <p>{chapter.text}</p>}
+          {chapter.ordered ? <ol>{chapter.points.map((point) => <li key={point}>{point}</li>)}</ol> : <ul>{chapter.points.map((point) => <li key={point}>{point}</li>)}</ul>}
         </div>
       </article>)}
     </div>
     <div className="wrap programme-schedule">
-      <div><div className="kicker">THE WEEKLY PLAN</div><h2>A place for <em>every subject.</em></h2><p>Times may be adjusted around a student's interests and school schedule.</p></div>
+      <div><div className="kicker">SUBJECT-WISE SCHEDULE</div><h2>A place for <em>every subject.</em></h2><p>Times may be adjusted around a student's interests and school schedule.</p></div>
       <div className="table-scroll"><table>
         <thead><tr><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Subject</th></tr></thead>
         <tbody>
