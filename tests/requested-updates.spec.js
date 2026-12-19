@@ -63,7 +63,7 @@ test("material dropdown opens downward and supports keyboard and dismissal", asy
   await expect(page.getByRole("listbox")).toHaveCount(0);
 });
 
-test("programme preserves both method sequences and public banners load without clipping", async ({ page }) => {
+test("programme preserves both method sequences and public banners fill their sections", async ({ page }) => {
   await page.goto("/results");
   const cards = page.locator(".programme-story-card");
   await expect(cards.nth(0).getByRole("heading")).toHaveText("Method 1");
@@ -75,7 +75,13 @@ test("programme preserves both method sequences and public banners load without 
     await page.goto(route);
     const photo = page.locator(".banner-photo");
     await expect(photo).toBeVisible();
-    await expect(photo).toHaveCSS("object-fit", "contain");
+    await expect(photo).toHaveCSS("object-fit", route === "/study-materials" ? "contain" : "cover");
+    if (route !== "/study-materials") {
+      const section = await page.locator(".photo-banner").boundingBox();
+      const image = await photo.boundingBox();
+      expect(image.width).toBeCloseTo(section.width, 0);
+      expect(image.height).toBeCloseTo(section.height, 0);
+    }
     await expect.poll(() => photo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     sources.push(await photo.getAttribute("src"));
   }
@@ -84,7 +90,14 @@ test("programme preserves both method sequences and public banners load without 
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await expect(page.locator(".hero-framed-photo img")).toBeVisible();
-    await expect(page.locator(".hero-framed-photo img")).toHaveCSS("object-fit", "contain");
+    await expect(page.locator(".hero-framed-photo img")).toHaveCSS("object-fit", "cover");
+    await expect(page.locator(".top")).toHaveCount(0);
+    await expect(page.locator(".call-float")).toHaveAttribute("href", "tel:+919912342261");
+    await expect(page.locator(".call-float")).toBeVisible();
+    const hero = await page.locator(".hero").boundingBox();
+    const image = await page.locator(".hero-framed-photo img").boundingBox();
+    expect(image.width).toBeCloseTo(hero.width, 0);
+    expect(image.height).toBeCloseTo(hero.height, 0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     await page.getByRole("button", { name: "Show classroom photo 2" }).click();
     await expect(page.locator(".hero-framed-photo img")).toHaveAttribute("src", /small-group-learning/);
