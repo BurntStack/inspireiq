@@ -86,7 +86,7 @@ export default function Materials({ onEnquire, papers = [], contentError = "" })
   }
 
   return <>
-    <PageHero label="Study Materials" title="Study Materials & Question Papers" intro="Browse Inspire practice resources and published question papers. Filter by board, class, subject, or resource type." />
+    <PageHero className="study-materials-hero" label="Study Materials" title="Study Materials & Question Papers" intro="Browse Inspire practice resources and published question papers. Filter by board, class, subject, or resource type." />
     <section className="section cream">
       <div className="wrap">
         <SectionHeading kicker="LEARN BEYOND THE CLASSROOM" title={<>Find the right <em>practice.</em></>}>Use any filter in any order. Your choices stay in the page link.</SectionHeading>

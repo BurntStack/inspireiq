@@ -660,3 +660,32 @@ html .page-hero.photo-banner { position: relative; isolation: isolate; overflow:
 .site-header .logo { min-width: 220px; }
 @media (max-width: 1250px) { .site-header .logo-crop { width: 200px; } .site-header .logo { min-width: 200px; } }
 @media (max-width: 800px) { .site-header .logo-crop { width: 180px; } .site-header .logo { min-width: 180px; } }
+
+/* Keep the complete study collage visible beside the page introduction. */
+html .page-hero.photo-banner.study-materials-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(28px, 4vw, 64px);
+  min-height: 0;
+  padding: 48px max(24px, calc((100vw - 1320px) / 2));
+}
+.study-materials-hero::after { display: none; }
+.study-materials-hero > .wrap { order: 0; width: 100%; padding: 0; }
+.study-materials-hero .banner-photo {
+  position: static;
+  order: 1;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  border-radius: 20px;
+  object-fit: contain;
+}
+.study-materials-hero h1 { font-size: clamp(40px, 4.4vw, 64px); line-height: 1.08; }
+@media (max-width: 800px) {
+  html .page-hero.photo-banner.study-materials-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 36px 20px;
+  }
+  .study-materials-hero .banner-photo { border-radius: 14px; }
+}

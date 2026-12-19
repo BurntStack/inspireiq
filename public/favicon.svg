@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Inspire</title>
+  <rect width="64" height="64" rx="13" fill="#fff"/>
+  <g fill="#ff7100">
+    <circle cx="49" cy="13" r="7"/>
+    <path d="M8 22C21 15 39 16 44 25C51 39 29 50 7 54C24 47 37 37 34 29C31 23 19 21 8 22Z"/>
+    <path d="M44 33C54 36 59 44 53 50C49 55 40 57 32 56C44 52 51 44 44 33Z"/>
+  </g>
+</svg>

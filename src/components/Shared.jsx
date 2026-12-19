@@ -161,7 +161,7 @@ export function PageHero({ title, intro, label, className = "", headingLevel = 1
   const photos = {
     "/why-inspire": "why-parents-classroom.jpg",
     "/classes": "classroom-mentor.jpg",
-    "/study-materials": "study-reference.jpg",
+    "/study-materials": "study-materials-banner.jpg",
     "/reviews": "outdoor-study.jpg",
     "/gallery": "gallery/classroom.jpg",
     "/contact": "inspire-study-session.jpg",
@@ -170,7 +170,7 @@ export function PageHero({ title, intro, label, className = "", headingLevel = 1
   const photo = photos[pathname];
   return (
     <section className={`section page-hero ${photo ? "photo-banner" : ""} ${className}`.trim()}>
-      {photo && <img className="banner-photo" src={`/assets/${photo}`} alt="Learning at Inspire Educational Institutions" fetchPriority="high" />}
+      {photo && <img className="banner-photo" src={`/assets/${photo}`} alt={pathname === "/study-materials" ? "A child with colourful study books and smaller scenes of guided learning" : "Learning at Inspire Educational Institutions"} fetchPriority="high" />}
       <div className="wrap">
         <div className="breadcrumb">
           <Link to="/">Home</Link>
