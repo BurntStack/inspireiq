@@ -21,10 +21,11 @@ html[data-theme="dark"] .site-header .logo-crop .logo-image--dark { display: blo
 .hero .hero-location-badge {
   display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
-  width: fit-content;
-  max-width: 100%;
+  width: max-content;
+  max-width: calc(100vw - 52px);
+  white-space: nowrap;
   margin-bottom: 24px;
   padding: 8px 9px 8px 13px;
   border: 1px solid #ffd3a966;
@@ -48,8 +49,15 @@ html[data-theme="dark"] .site-header .logo-crop .logo-image--dark { display: blo
   white-space: nowrap;
 }
 html[data-theme="dark"] .hero .hero-location-badge { color: #fff3e8; }
-@media (max-width: 480px) {
-  .hero .hero-location-badge { border-radius: 16px; font-size: .69rem; }
+@media (max-width: 600px) {
+  .hero .hero-location-badge {
+    gap: 4px;
+    max-width: 100%;
+    padding: 6px;
+    font-size: clamp(.375rem, 2.55vw - 2px, .72rem);
+    letter-spacing: .02em;
+  }
+  .hero .hero-location-name { padding: 5px 6px; letter-spacing: .02em; }
 }
 
 @media (max-width: 1180px) and (min-width: 801px) {
