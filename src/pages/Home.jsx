@@ -29,7 +29,7 @@ export default function Home({ onEnquire, results, reviews, reviewSummary, metri
             <div className="eyebrow hero-location-badge">
               <span className="hero-location-spark" aria-hidden="true">✦</span>
               <span> Education Institution (Tuition Centre)</span>
-              <span className="hero-location-name">EAST MARREDPALLY</span>
+              <span className="hero-location-name">EAST MARREDPALLY Sec-Bad-26</span>
             </div>
             <h1>
               {"Every great future begins with "}
