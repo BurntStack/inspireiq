@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import MaterialDropdown from "../components/MaterialDropdown.jsx";
 import practiceResources from "../data/study-materials.json";
 import { CTA, Dialog, PageHero, SectionHeading } from "../components/Shared.jsx";
 
@@ -56,7 +57,7 @@ export default function Materials({ onEnquire, papers = [], contentError = "" })
   }));
   const all = [...uploaded, ...local];
   const boardOptions = [...new Set(["CBSE", "SSC", "ICSE", "Cambridge", "Intermediate", sampleBoard, ...all.map((item) => item.board)])];
-  const subjectOptions = [...new Set([...subjectNames, ...all.map((item) => item.subject).filter(Boolean)])];
+  const subjectOptions = subjectNames;
   const typeOptions = [...new Set(all.map((item) => item.type))].sort();
   const board = boardOptions.includes(params.get("board")) ? params.get("board") : "";
   const level = schoolClasses.includes(params.get("class")) ? params.get("class") : "";
@@ -99,11 +100,11 @@ export default function Materials({ onEnquire, papers = [], contentError = "" })
 
         </div>
         <div className="paper-picker material-picker">
-          <label>Board<select aria-label="Board" value={board} onChange={(event) => choose("board", event.target.value)}><option value="">All boards</option>{boardOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
-          <label>Class<select aria-label="Class" value={level} onChange={(event) => choose("class", event.target.value)}><option value="">All classes</option>{schoolClasses.map((value) => <option key={value} value={value}>{value.startsWith("Inter") || value === "MEC" ? value : `Class ${value}`}</option>)}</select></label>
-          <label>Subject<select aria-label="Subject" value={subject} onChange={(event) => choose("subject", event.target.value)}><option value="">All subjects</option>{subjectOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
-          {stream && <label>Stream subject<select aria-label="Stream subject" value={streamSubject} onChange={(event) => choose("streamSubject", event.target.value)}><option value="">All {subject} subjects</option>{stream.map((value) => <option key={value} value={value}>{value.startsWith("Maths-") && mathsYear ? `Maths-${mathsYear}${value.slice(-1)}` : value}</option>)}</select></label>}
-          <label>Resource type<select aria-label="Resource type" value={type} onChange={(event) => choose("type", event.target.value)}><option value="">All types</option>{typeOptions.map((value) => <option key={value}>{value}</option>)}</select></label>
+          <MaterialDropdown label="Board" value={board} placeholder="All boards" options={boardOptions} onChange={(value) => choose("board", value)} />
+          <MaterialDropdown label="Class" value={level} placeholder="All classes" options={schoolClasses.map((value) => ({ value, label: value.startsWith("Inter") ? value : `Class ${value}` }))} onChange={(value) => choose("class", value)} />
+          <MaterialDropdown label="Subject" value={subject} placeholder="All subjects" options={subjectOptions} onChange={(value) => choose("subject", value)} />
+          {stream && <MaterialDropdown label="Stream subject" value={streamSubject} placeholder={`All ${subject} subjects`} options={stream.map((value) => ({ value, label: value.startsWith("Maths-") && mathsYear ? `Maths-${mathsYear}${value.slice(-1)}` : value }))} onChange={(value) => choose("streamSubject", value)} />}
+          <MaterialDropdown label="Resource type" value={type} placeholder="All types" options={typeOptions} onChange={(value) => choose("type", value)} />
           <label className="material-search">Search<input aria-label="Search" type="search" value={search} maxLength={100} placeholder="Topic or chapter" onChange={(event) => choose("search", event.target.value)} /></label>
         </div>
         <div className="material-status" data-page-edit-ignore><p role="status">{rows.length} {rows.length === 1 ? "resource" : "resources"} found</p><button type="button" className="textbtn" onClick={() => setParams({})}>Clear filters</button></div>

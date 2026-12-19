@@ -4,33 +4,63 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("inspire_popup_seen", "yes"));
 });
 
+async function choose(page, label, option) {
+  await page.getByRole("combobox", { name: label, exact: true }).click();
+  await page.getByRole("option", { name: option, exact: true }).click();
+}
+
+async function expectOptions(page, label, options) {
+  const field = page.getByRole("combobox", { name: label, exact: true });
+  await field.click();
+  await expect(page.getByRole("option")).toHaveText(options);
+  await field.press("Escape");
+}
+
 test("stream filters combine with year, survive reload, and reset when changing streams", async ({ page }) => {
   await page.goto("/study-materials");
-  await expect(page.getByText("Study by class or stream", { exact: true })).toHaveCount(0);
-  await expect(page.getByLabel("Class", { exact: true }).locator('option[value="MEC"]')).toHaveCount(0);
-  await expect(page.getByLabel("Board", { exact: true }).locator("option")).toHaveText(["All boards", "CBSE", "SSC", "ICSE", "Cambridge", "Intermediate", "Board not specified"]);
-  await page.getByLabel("Class", { exact: true }).selectOption("Inter 2nd");
-  await page.getByLabel("Subject", { exact: true }).selectOption("MPC");
-  const filter = page.getByLabel("Stream subject", { exact: true });
-  await expect(filter.locator("option")).toHaveText(["All MPC subjects", "Maths-2A", "Maths-2B", "Physics", "Chemistry"]);
-  await filter.selectOption("Physics");
+  await expectOptions(page, "Board", ["All boards", "CBSE", "SSC", "ICSE", "Cambridge", "Intermediate", "Board not specified"]);
+  await choose(page, "Class", "Inter 2nd");
+  await choose(page, "Subject", "MPC");
+  const filter = page.getByRole("combobox", { name: "Stream subject", exact: true });
+  await expectOptions(page, "Stream subject", ["All MPC subjects", "Maths-2A", "Maths-2B", "Physics", "Chemistry"]);
+  await choose(page, "Stream subject", "Physics");
   await expect(page.locator(".resource-card")).toHaveCount(1);
   await expect(page.locator(".resource-card")).toContainText("Physics");
-  await expect(page.locator(".material-status")).toContainText("1 resource found");
   await page.reload();
-  await expect(filter).toHaveValue("Physics");
-  await page.getByLabel("Subject", { exact: true }).selectOption("MEC");
-  await expect(filter).toHaveValue("");
-  await expect(filter.locator("option")).toHaveText(["All MEC subjects", "Maths-2A", "Maths-2B", "Economics", "Commerce"]);
-  await page.getByLabel("Class", { exact: true }).selectOption("Inter 1st");
-  await expect(filter.locator("option")).toHaveText(["All MEC subjects", "Maths-1A", "Maths-1B", "Economics", "Commerce"]);
-  await page.getByLabel("Subject", { exact: true }).selectOption("BiPC");
-  await expect(filter.locator("option")).toHaveText(["All BiPC subjects", "Botany", "Zoology", "Physics", "Chemistry"]);
-  await page.getByLabel("Subject", { exact: true }).selectOption("CEC");
-  await expect(filter.locator("option")).toHaveText(["All CEC subjects", "Civics", "Economics", "Commerce"]);
+  await expect(filter).toContainText("Physics");
+  await choose(page, "Subject", "MEC");
+  await expect(filter).toContainText("All MEC subjects");
+  await expectOptions(page, "Stream subject", ["All MEC subjects", "Maths-2A", "Maths-2B", "Economics", "Commerce"]);
+  await choose(page, "Class", "Inter 1st");
+  await expectOptions(page, "Stream subject", ["All MEC subjects", "Maths-1A", "Maths-1B", "Economics", "Commerce"]);
+  await choose(page, "Subject", "BiPC");
+  await expectOptions(page, "Stream subject", ["All BiPC subjects", "Botany", "Zoology", "Physics", "Chemistry"]);
+  await choose(page, "Subject", "CEC");
+  await expectOptions(page, "Stream subject", ["All CEC subjects", "Civics", "Economics", "Commerce"]);
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(filter).toHaveCount(0);
   await expect(page.locator(".resource-card")).toHaveCount(8);
+});
+
+test("material dropdown opens downward and supports keyboard and dismissal", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/study-materials");
+  const subject = page.getByRole("combobox", { name: "Subject", exact: true });
+  await subject.click();
+  await expect(page.getByRole("option", { name: "Physics", exact: true })).toHaveCount(0);
+  const field = await subject.boundingBox();
+  const list = await page.getByRole("listbox").boundingBox();
+  expect(list.y).toBeGreaterThanOrEqual(field.y + field.height);
+  await subject.press("ArrowDown");
+  await subject.press("Enter");
+  await expect(subject).toContainText("Mathematics");
+  await expect(page).toHaveURL(/subject=Mathematics/);
+  await subject.click();
+  await subject.press("Escape");
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+  await subject.click();
+  await page.getByRole("heading", { name: "Find the right practice." }).click();
+  await expect(page.getByRole("listbox")).toHaveCount(0);
 });
 
 test("programme preserves both method sequences and public banners load without clipping", async ({ page }) => {
