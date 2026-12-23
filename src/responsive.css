@@ -91,6 +91,32 @@ html[data-theme="dark"] .page-hero.photo-banner { background: #091d43; }
   object-fit: contain;
   border-radius: 20px;
 }
+/* Photo heroes use the banner itself as the image surface. Keep the top of
+   each photo in view so faces stay inside the crop. */
+html .page-hero.photo-banner.background-banner,
+html[data-theme="dark"] .page-hero.photo-banner.background-banner,
+html .page-hero.programme-hero.background-banner,
+html[data-theme="dark"] .page-hero.programme-hero.background-banner {
+  display: flex;
+  align-items: center;
+  min-height: var(--hero-height);
+  padding: var(--hero-padding) max(24px, calc((100% - 1400px) / 2));
+  background-color: #091d43;
+  background-image: linear-gradient(90deg, rgba(9, 29, 67, .94) 0%, rgba(9, 29, 67, .72) 42%, rgba(9, 29, 67, .2) 100%), var(--page-hero-photo);
+  background-position: center, center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  text-align: left;
+}
+.background-banner > .wrap { max-width: 1320px; }
+.background-banner h1,
+.background-banner .breadcrumb,
+.background-banner .breadcrumb a { color: #fff; }
+.background-banner p { color: #e5edf7; }
+.background-banner .kicker { color: #ffbb83; }
+.programme-hero.background-banner .breadcrumb { justify-content: flex-start; }
+.programme-hero.background-banner h1,
+.programme-hero.background-banner p { margin-inline: 0; }
 html .page-hero.programme-hero,
 html[data-theme="dark"] .page-hero.programme-hero {
   background: #091d43;
@@ -145,6 +171,18 @@ html .programme-hero p { color: #d7e2f0; }
     max-height: clamp(140px, 25svh, 240px);
     border-radius: 14px;
   }
+  html .page-hero.photo-banner.background-banner,
+  html[data-theme="dark"] .page-hero.photo-banner.background-banner,
+  html .page-hero.programme-hero.background-banner,
+  html[data-theme="dark"] .page-hero.programme-hero.background-banner {
+    display: flex;
+    min-height: 0;
+    padding: clamp(260px, 78vw, 600px) 20px 44px;
+    background-image: var(--page-hero-photo);
+    background-position: center top;
+    background-size: 100% auto;
+  }
+  .background-banner > .wrap { padding: 0; }
   .programme-schedule-cards { grid-template-columns: minmax(0, 1fr); }
   input, select, textarea { font-size: 16px; }
 }

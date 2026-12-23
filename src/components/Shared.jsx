@@ -76,7 +76,7 @@ export function Header({ onEnquire, latestPaper }) {
             <img className="logo-image logo-image--light" src="/assets/inspire-logo-light.png" alt="Inspire Educational Institutions — Learn to Lead" width="2094" height="751" />
             <img className="logo-image logo-image--dark" src="/assets/inspire-logo-dark.png" alt="Inspire Educational Institutions — Learn to Lead" width="2095" height="751" />
           </span>
-          <span className="logo-tagline"> Education Institution (Tuition Centre)</span>
+          <span className="logo-tagline"> Educational Institution (Tuition Centre)</span>
         </Link>
         <nav
           id="primary-nav"
@@ -187,16 +187,18 @@ export function PageHero({ title, intro, label, className = "", headingLevel = 1
     "/gallery": "gallery/classroom.jpg",
     "/contact": "contact-children.jpeg",
     "/faq": "gallery/study-activities.jpg",
+    "/results": "inspire-study-session.jpg",
   };
   const photo = photos[pathname];
+  const inlinePhoto = pathname === "/study-materials" || pathname === "/contact";
   const photoDescriptions = {
     "/reviews": "A teacher helping a child read and learn",
     "/contact": "Two children holding their school books",
     "/study-materials": "A child with colourful study books and smaller scenes of guided learning",
   };
   return (
-    <section id={id} className={`section page-hero ${photo ? "photo-banner" : ""} ${className}`.trim()}>
-      {photo && <img className="banner-photo" src={`/assets/${photo}`} alt={photoDescriptions[pathname] || "Learning at Inspire Educational Institutions"} fetchPriority="high" />}
+    <section id={id} className={`section page-hero ${photo ? "photo-banner" : ""} ${photo && !inlinePhoto ? "background-banner" : ""} ${className}`.trim()} style={photo && !inlinePhoto ? { "--page-hero-photo": `url("/assets/${photo}")` } : undefined}>
+      {photo && inlinePhoto && <img className="banner-photo" src={`/assets/${photo}`} alt={photoDescriptions[pathname] || "Learning at Inspire Educational Institutions"} fetchPriority="high" />}
       <div className="wrap">
         <div className="breadcrumb">
           <Link to="/">Home</Link>
