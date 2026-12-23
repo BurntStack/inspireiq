@@ -20,7 +20,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720
       else await expect.poll(() => hero.locator("img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
       const bounds = await hero.boundingBox();
       const header = await page.locator(".site-header").boundingBox();
-      const peek = route === "/" ? 0 : viewport.width <= 800 ? 108 : 48;
+      const peek = route === "/" ? 0 : viewport.width <= 800
+        ? Math.min(220, Math.max(160, viewport.height * 0.24))
+        : Math.min(200, Math.max(120, viewport.height * 0.2));
       expect(bounds.height).toBeGreaterThanOrEqual(viewport.height - header.height - peek - 1);
       expect(bounds.width).toBeLessThanOrEqual(viewport.width + 1);
       const heading = await hero.locator("h1").boundingBox();
@@ -30,7 +32,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720
       // Inner pages expose the next section; Home still fills the viewport.
       if (viewport.height >= 720) {
         if (route === "/") expect(bounds.y + bounds.height).toBeCloseTo(viewport.height, 0);
-        else expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height - peek + 1);
+        else expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height - 120);
       }
     }
   });
@@ -60,7 +62,7 @@ test("hero resizes when the latest-paper notice is dismissed", async ({ page }) 
   await page.route("**/rest/v1/site_content*", route => route.fulfill({ json: [{ id: "paper", kind: "paper", title: "New practice paper", published: true }] }));
   await page.goto("/reviews");
   await expect(page.locator(".paper-notice")).toBeVisible();
-  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(852);
+  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(720);
   await page.getByRole("button", { name: "Dismiss paper notice" }).click();
-  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(852);
+  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(720);
 });

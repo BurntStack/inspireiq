@@ -75,13 +75,7 @@ test("programme preserves both method sequences and public banners fill their se
     await page.goto(route);
     const photo = page.locator(".banner-photo");
     await expect(photo).toBeVisible();
-    await expect(photo).toHaveCSS("object-fit", ["/study-materials", "/contact"].includes(route) ? "contain" : "cover");
-    if (!["/study-materials", "/contact"].includes(route)) {
-      const section = await page.locator(".photo-banner").boundingBox();
-      const image = await photo.boundingBox();
-      expect(image.width).toBeCloseTo(section.width, 0);
-      expect(image.height).toBeCloseTo(section.height, 0);
-    }
+    await expect(photo).toHaveCSS("object-fit", "contain");
     await expect.poll(() => photo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
     sources.push(await photo.getAttribute("src"));
   }
