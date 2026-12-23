@@ -30,19 +30,12 @@ export default function ProgrammeStory() {
     story.classList.add('programme-story--animated');
     return () => observer.disconnect();
   }, []);
-  return <section ref={storyRef} className="programme-story" aria-labelledby="programme-story-title">
+  return <section ref={storyRef} id="programme-story" className="programme-story" aria-labelledby="programme-story-title">
     <div className="wrap programme-story-heading">
       <div className="kicker">THE INSPIRE PROGRAMME</div>
-      <h1 id="programme-story-title">A learning journey, <em>one clear step at a time.</em></h1>
+      <h2 id="programme-story-title">A learning journey, <em>one clear step at a time.</em></h2>
       <p>Explore how lessons move from understanding to practice, revision and exam confidence.</p>
       <span aria-hidden="true">Scroll to explore ↓</span>
-    </div>
-    <div className="wrap programme-method-table table-scroll">
-      <table>
-        <caption>Method of Explanation</caption>
-        <thead><tr><th scope="col">Method 1</th><th scope="col">Method 2</th></tr></thead>
-        <tbody>{methods[0].map((point, index) => <tr key={point}><td>{index + 1}. {point}</td><td>{index + 1}. {methods[1][index]}</td></tr>)}</tbody>
-      </table>
     </div>
     <div className="wrap programme-story-stack">
       {chapters.map((chapter, index) => <article className="programme-story-card" key={chapter.number} style={{ "--card-index": index }}>
@@ -57,17 +50,18 @@ export default function ProgrammeStory() {
     </div>
     <div className="wrap programme-schedule">
       <div><div className="kicker">SUBJECT-WISE SCHEDULE</div><h2>A place for <em>every subject.</em></h2><p>Times may be adjusted around a student's interests and school schedule.</p></div>
-      <div className="table-scroll"><table>
-        <thead><tr><th scope="col">Days</th><th scope="col">Time</th><th scope="col">Subject</th></tr></thead>
-        <tbody>
-          <tr><td>Monday–Thursday</td><td>6:00–6:30 PM</td><td>Social Studies</td></tr>
-          <tr><td>Monday–Friday</td><td>6:30–7:30 PM</td><td>Mathematics</td></tr>
-          <tr><td>Monday–Friday</td><td>7:30–8:30 PM</td><td>Science</td></tr>
-          <tr><td>Friday</td><td>6:00–7:00 PM</td><td>Maths or Science</td></tr>
-          <tr><td>Friday</td><td>7:00–8:30 PM</td><td>English & Telugu</td></tr>
-          <tr><td>Saturday</td><td>5:00–7:00 PM</td><td>Hindi / Telugu</td></tr>
-        </tbody>
-      </table></div>
+      <div className="programme-schedule-cards">
+        {[
+          ["Monday–Thursday", "6:00–6:30 PM", "Social Studies"],
+          ["Monday–Friday", "6:30–7:30 PM", "Mathematics"],
+          ["Monday–Friday", "7:30–8:30 PM", "Science"],
+          ["Friday", "6:00–7:00 PM", "Maths or Science"],
+          ["Friday", "7:00–8:30 PM", "English & Telugu"],
+          ["Saturday", "5:00–7:00 PM", "Hindi / Telugu"],
+        ].map(([days, time, subject]) => <article key={subject}>
+          <h3>{subject}</h3><p>{days}</p><strong>{time}</strong>
+        </article>)}
+      </div>
     </div>
   </section>;
 }

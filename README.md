@@ -100,3 +100,13 @@ For a Vercel Git deployment, commit the source files, `package.json`, `package-l
 Browser checks cover desktop/mobile routes, navigation/history, legacy links, class filtering, material filtering/preview/download, review attribution and scrolling, reduced motion, gallery controls, and WhatsApp handoff. Live Supabase writes and live lead delivery require backend setup and are not verified by these local checks.
 
 Startup regression checks verify every route uses the single JSX entry point. Development responses disable caching, and a failed module load or React render shows a recovery message instead of an empty white page.
+
+For the responsive and admin workflow checks in Chrome, Firefox and WebKit (Safari's engine), run these commands in PowerShell. Chrome must already be installed. Browser downloads stay in the ignored `.browser-cache` folder:
+
+```powershell
+$env:PLAYWRIGHT_BROWSERS_PATH = "$PWD\.browser-cache"
+node node_modules/playwright/cli.js install firefox webkit
+node node_modules/playwright/cli.js test --config=playwright.cross-browser.config.js
+```
+
+The viewport checks cover phones, tablets, laptops and landscape screens. Heroes fill the available screen height and can grow on short screens to keep text readable. Admin tests simulate database and storage responses; they do not publish content or modify live enquiries. WebKit testing does not replace a final check on a physical iPhone or Mac.

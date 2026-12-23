@@ -31,18 +31,38 @@ export function Header({ onEnquire, latestPaper }) {
   const [noticeDismissed, setNoticeDismissed] = useState(false);
   const location = useLocation();
   const menuRef = useRef(null);
+  const headerRef = useRef(null);
+  const noticeRef = useRef(null);
+  useEffect(() => {
+    const measure = () => {
+      const headerHeight = headerRef.current?.getBoundingClientRect().height || 0;
+      const noticeHeight = noticeRef.current?.getBoundingClientRect().height || 0;
+      document.documentElement.style.setProperty("--site-header-height", `${headerHeight}px`);
+      document.documentElement.style.setProperty("--site-top-height", `${headerHeight + noticeHeight}px`);
+    };
+    measure();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    if (headerRef.current) observer?.observe(headerRef.current);
+    if (noticeRef.current) observer?.observe(noticeRef.current);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, [latestPaper, noticeDismissed]);
   useEffect(() => setOpen(false), [location]);
   return (
     <>
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      {latestPaper && !noticeDismissed && <div className="paper-notice">
+      {latestPaper && !noticeDismissed && <div ref={noticeRef} className="paper-notice">
         <span>New paper: {latestPaper.title}</span>
         <Link to={`/study-materials?board=${encodeURIComponent(latestPaper.board || "")}&class=${encodeURIComponent(latestPaper.class_level || "")}&subject=${encodeURIComponent(latestPaper.subject || "")}`}>View →</Link>
         <button type="button" aria-label="Dismiss paper notice" onClick={() => setNoticeDismissed(true)}>×</button>
       </div>}
       <header
+        ref={headerRef}
         className="site-header"
         onKeyDown={(event) => {
           if (event.key === "Escape") {
@@ -157,21 +177,27 @@ export function Footer({ onEnquire, showContactControls = true }) {
   );
 }
 
-export function PageHero({ title, intro, label, className = "", headingLevel = 1 }) {
+export function PageHero({ title, intro, label, className = "", headingLevel = 1, id }) {
   const { pathname } = useLocation();
   const photos = {
     "/why-inspire": "why-parents-classroom.jpg",
     "/classes": "classroom-mentor.jpg",
+    "/results": "small-group-learning.jpg",
     "/study-materials": "study-materials-banner.jpg",
-    "/reviews": "outdoor-study.jpg",
+    "/reviews": "reviews-learning.jpeg",
     "/gallery": "gallery/classroom.jpg",
-    "/contact": "inspire-study-session.jpg",
+    "/contact": "contact-children.jpeg",
     "/faq": "gallery/study-activities.jpg",
   };
   const photo = photos[pathname];
+  const photoDescriptions = {
+    "/reviews": "A teacher helping a child read and learn",
+    "/contact": "Two children holding their school books",
+    "/study-materials": "A child with colourful study books and smaller scenes of guided learning",
+  };
   return (
-    <section className={`section page-hero ${photo ? "photo-banner" : ""} ${className}`.trim()}>
-      {photo && <img className="banner-photo" src={`/assets/${photo}`} alt={pathname === "/study-materials" ? "A child with colourful study books and smaller scenes of guided learning" : "Learning at Inspire Educational Institutions"} fetchPriority="high" />}
+    <section id={id} className={`section page-hero ${photo ? "photo-banner" : ""} ${className}`.trim()}>
+      {photo && <img className="banner-photo" src={`/assets/${photo}`} alt={photoDescriptions[pathname] || "Learning at Inspire Educational Institutions"} fetchPriority="high" />}
       <div className="wrap">
         <div className="breadcrumb">
           <Link to="/">Home</Link>

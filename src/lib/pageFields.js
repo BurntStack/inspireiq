@@ -80,10 +80,15 @@ export function applyPageEdits(main, page, edits) {
   const byKey = new Map(edits.filter((edit) => edit.page_path === page).map((edit) => [edit.field_key, edit]));
   for (const section of collectPageFields(main)) {
     for (const field of section.fields) {
-      if (!originalValues.has(field.node)) originalValues.set(field.node, field.value);
-      if (field.type === "text" && field.node.__pageEditOriginal === undefined)
-        field.node.__pageEditOriginal = field.value;
-      const next = byKey.get(field.key)?.value ?? originalValues.get(field.node);
+      // An image has separate source and alt fields. React may also reuse a
+      // node for new content, such as the next photo in the gallery viewer.
+      if (!originalValues.has(field.node)) originalValues.set(field.node, new Map());
+      const values = originalValues.get(field.node);
+      if (!values.has(field.type)) values.set(field.type, { original: field.value, lastWritten: field.value });
+      const state = values.get(field.type);
+      if (field.value !== state.lastWritten) state.original = field.value;
+      if (field.type === "text") field.node.__pageEditOriginal = state.original;
+      const next = byKey.get(field.key)?.value ?? state.original;
       if (field.type === "text" && field.node.nodeValue !== next) field.node.nodeValue = next;
       if (field.type === "image") {
         if (next === "") field.node.dataset.pageEditHidden = "true";
@@ -93,6 +98,7 @@ export function applyPageEdits(main, page, edits) {
         }
       }
       if (field.type === "alt" && field.node.alt !== next) field.node.alt = next;
+      state.lastWritten = field.type === "image" && next === "" ? field.value : next;
     }
     if (byKey.has(`${section.key}/section:hidden`)) section.node.dataset.pageEditHidden = "true";
     else delete section.node.dataset.pageEditHidden;

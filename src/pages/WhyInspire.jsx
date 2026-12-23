@@ -56,7 +56,7 @@ export default function WhyInspire({ onEnquire, content = [], faqs = [] }) {
       <section className="section why-intro">
         <div className="wrap split">
           <div>
-            <div className="kicker">LEARN TO LEAD · SINCE 2013</div>
+            <div className="kicker">LEARN TO LEAD</div>
             <h2>Guidance that meets students <em>where they are.</em></h2>
             <p>At Inspire Educational Institutions in East Marredpally, learning starts with listening. We support school and Intermediate students with clear teaching, patient doubt clearing, and a consistent routine.</p>
             <div className="actions">

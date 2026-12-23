@@ -3,6 +3,7 @@ dist/
 .reference/
 test-results/
 playwright-report/
+.browser-cache/
 .vercel/
 .env
 .env.local

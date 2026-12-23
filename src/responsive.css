@@ -1,0 +1,109 @@
+/* Shared viewport sizing, including Safari's changing mobile browser chrome. */
+:root {
+  --site-header-height: 108px;
+  --site-top-height: var(--site-header-height);
+  --hero-height: calc(100vh - var(--site-top-height));
+  --hero-padding: clamp(28px, 5vh, 64px);
+}
+@supports (height: 100svh) {
+  :root { --hero-height: calc(100svh - var(--site-top-height)); }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+button, input, select, textarea { font: inherit; }
+main, .hero-copy, .photo-banner > .wrap { min-width: 0; }
+html .hero,
+html .page-hero,
+html .page-hero.photo-banner {
+  min-height: var(--hero-height);
+  height: auto;
+}
+html .hero { display: flex; flex-direction: column; }
+.hero .hero-grid {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding-block: clamp(28px, 5vh, 64px);
+}
+.hero .hero-footer { position: relative; z-index: 2; flex-shrink: 0; }
+.hero .hero-location-badge {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  white-space: normal;
+  font-size: clamp(.75rem, 1vw, .875rem);
+  line-height: 1.5;
+}
+.hero .hero-location-name {
+  grid-column: 2;
+  justify-self: start;
+  white-space: normal;
+  font-size: .95em;
+}
+.hero h1 { font-size: clamp(2.25rem, min(4.7vw, 7vh), 4.375rem); }
+.hero .stats { margin-top: clamp(24px, 4vh, 48px); flex-wrap: wrap; }
+html .page-hero { display: flex; align-items: center; padding-block: clamp(32px, 6vh, 80px); }
+.photo-banner h1 { overflow-wrap: break-word; }
+.photo-banner > .wrap { padding-block: 0; }
+.banner-photo { display: block; }
+
+/* Show the complete photos beside the copy instead of cropping faces or artwork. */
+html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero, .programme-hero) {
+  min-height: var(--hero-height);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 64px);
+  padding: var(--hero-padding) max(24px, calc((100% - 1320px) / 2));
+}
+:is(.study-materials-hero, .contact-hero, .programme-hero)::after { display: none; }
+:is(.study-materials-hero, .contact-hero, .programme-hero) > .wrap { order: 0; padding: 0; }
+:is(.study-materials-hero, .contact-hero, .programme-hero) .banner-photo {
+  position: static;
+  order: 1;
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--hero-height) - var(--hero-padding) - var(--hero-padding));
+  object-fit: contain;
+  border-radius: 20px;
+}
+.programme-story-heading h2 { color: #fff; font: 800 clamp(2.25rem, 5vw, 4rem)/1.1 Outfit, sans-serif; margin: 20px 0; }
+.programme-story-heading h2 em { color: #ffad66; }
+.programme-schedule-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.programme-schedule-cards article { padding: 24px; border: 1px solid #ffffff40; border-radius: 16px; background: #ffffff0a; }
+.programme-schedule-cards h3 { margin: 0 0 12px; color: #ffb270; }
+.programme-schedule-cards p { margin: 0 0 8px; color: #d3e0f0; }
+.programme-schedule-cards strong { line-height: 1.5; }
+.site-header nav { max-height: calc(100vh - var(--site-header-height)); max-height: calc(100dvh - var(--site-header-height)); }
+@media (max-width: 1250px) {
+  :root { --site-header-height: 94px; }
+}
+@media (max-width: 800px) {
+  :root { --site-header-height: 88px; }
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero .hero-footer {
+    padding-right: 84px;
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+  .hero .hero-footer > span { max-width: none; flex: 1; font-size: .65rem; }
+  .hero-photo-options { flex-shrink: 0; }
+  .hero h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); }
+  html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero, .programme-hero) {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    padding: 32px 20px;
+    gap: 24px;
+  }
+  :is(.study-materials-hero, .contact-hero, .programme-hero) .banner-photo {
+    max-height: 38vh;
+    max-height: 38svh;
+    border-radius: 14px;
+  }
+  .programme-schedule-cards { grid-template-columns: minmax(0, 1fr); }
+  input, select, textarea { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

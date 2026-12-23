@@ -211,8 +211,8 @@ export function ResultsSection({ preview = false, published = [], metrics = [], 
 
 export function Results({ onEnquire, published, metrics = [], testimonials = [] }) {
   return <>
+    <PageHero id="programme-hero" className="programme-hero" label="Inspire Programme" title="Inspire Programme" intro="The teaching approach, weekly rhythm and progress behind every learning journey." />
     <ProgrammeStory />
-    <PageHero headingLevel={2} label="Inspire Programme" title="Inspire Programme" intro="The teaching approach, weekly rhythm and progress behind every learning journey." />
     <ResultsSection published={published} metrics={metrics} testimonials={testimonials} />
     <CTA onEnquire={onEnquire} />
   </>;

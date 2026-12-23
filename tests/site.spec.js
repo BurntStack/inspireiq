@@ -71,7 +71,7 @@ test("navigation works client-side, supports history and legacy HTML links", asy
     .getByRole("link", { name: "Why Inspire?", exact: true })
     .click();
   await expect(page).toHaveURL(/\/why-inspire$/);
-  await expect(page.locator("#why-us .features article")).toHaveCount(6);
+  await expect(page.locator("#why-us .features article")).toHaveCount(10);
   await expect(page.locator(".steps article")).toHaveCount(4);
   await expect(page.locator(".faq details").first()).toBeVisible();
   expect(await page.evaluate(() => window.__navigationMarker)).toBe(1);
@@ -144,7 +144,7 @@ test("admin has a separate login page without project key fields", async ({ page
   await page.screenshot({ path: "test-results/admin-dark-mobile.png", fullPage: true });
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   expect(await page.getByRole("navigation", { name: "Primary navigation" }).evaluate((nav) => getComputedStyle(nav).backgroundColor)).toBe("rgb(17, 18, 20)");
-  await page.getByRole("banner").getByRole("link", { name: "Inspire home" }).click();
+  await page.getByRole("banner").getByRole("link", { name: /Inspire Educational Institutions.*home/ }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
@@ -357,7 +357,7 @@ test("review cards loop without a visible scrollbar and respect reduced motion",
 
 test("gallery filters and accessible photo viewer work", async ({ page }) => {
   await page.goto("/gallery");
-  await expect(page.locator(".gallery-tile")).toHaveCount(6);
+  await expect(page.locator(".gallery-tile")).toHaveCount(4);
   await page.getByRole("button", { name: "Teaching", exact: true }).click();
   await expect(page.locator(".gallery-tile")).toHaveCount(1);
   await page

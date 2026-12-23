@@ -1,5 +1,36 @@
 import { test, expect } from "@playwright/test";
 
+test("page edits preserve separate image descriptions and follow changing React content", async ({ page }) => {
+  await page.goto("/");
+  const result = await page.evaluate(async () => {
+    const { applyPageEdits, collectPageFields } = await import("/src/lib/pageFields.js");
+    const main = document.createElement("main");
+    main.innerHTML = '<section id="sample"><h2>First photo</h2><img src="/first.jpg" alt="First description"></section>';
+    applyPageEdits(main, "/sample", []);
+    const image = main.querySelector("img");
+    const initialAlt = image.alt;
+    const fields = collectPageFields(main)[0].fields;
+    const edits = fields.filter(field => field.type === "image" || field.type === "alt").map(field => ({
+      page_path: "/sample", field_key: field.key, value: field.type === "image" ? "/replacement.jpg" : "Replacement description",
+    }));
+    applyPageEdits(main, "/sample", edits);
+    const edited = [image.getAttribute("src"), image.alt];
+    applyPageEdits(main, "/sample", []);
+    const restored = [image.getAttribute("src"), image.alt];
+    main.querySelector("h2").firstChild.nodeValue = "Second photo";
+    image.setAttribute("src", "/second.jpg");
+    image.alt = "Second description";
+    applyPageEdits(main, "/sample", []);
+    return { initialAlt, edited, restored, next: [main.querySelector("h2").textContent, image.getAttribute("src"), image.alt] };
+  });
+  expect(result).toEqual({
+    initialAlt: "First description",
+    edited: ["/replacement.jpg", "Replacement description"],
+    restored: ["/first.jpg", "First description"],
+    next: ["Second photo", "/second.jpg", "Second description"],
+  });
+});
+
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem("inspire_popup_seen", "yes"));
 });
