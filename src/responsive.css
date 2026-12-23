@@ -11,12 +11,11 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Inner pages reveal the next section; Home keeps its full-screen hero. */
 .page-hero {
-  --hero-peek: clamp(96px, 18vh, 160px);
+  --hero-peek: 48px;
   --hero-height: calc(100vh - var(--site-top-height) - var(--hero-peek));
 }
 @supports (height: 100svh) {
   .page-hero {
-    --hero-peek: clamp(96px, 18svh, 160px);
     --hero-height: calc(100svh - var(--site-top-height) - var(--hero-peek));
   }
 }
@@ -57,6 +56,9 @@ html .hero { display: flex; flex-direction: column; }
 .hero h1 { font-size: clamp(2.25rem, min(4.7vw, 7vh), 4.375rem); }
 .hero .stats { margin-top: clamp(24px, 4vh, 48px); flex-wrap: wrap; }
 html .page-hero { display: flex; align-items: center; padding-block: clamp(32px, 6vh, 80px); }
+.page-hero > .wrap { width: 100%; max-width: 1320px; }
+.photo-banner h1, .photo-banner p { max-width: 640px; }
+.photo-banner .kicker { max-width: 580px; }
 .photo-banner h1 { overflow-wrap: break-word; }
 .photo-banner > .wrap { padding-block: 0; }
 .banner-photo { display: block; }
@@ -68,7 +70,7 @@ html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero) {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: clamp(24px, 4vw, 64px);
-  padding: var(--hero-padding) max(24px, calc((100% - 1320px) / 2));
+  padding: var(--hero-padding) max(24px, calc((100% - 1400px) / 2));
 }
 :is(.study-materials-hero, .contact-hero)::after { display: none; }
 :is(.study-materials-hero, .contact-hero) > .wrap { order: 0; padding: 0; }
@@ -93,7 +95,7 @@ html[data-theme="dark"] .page-hero.programme-hero {
 .programme-hero .breadcrumb a { color: #fff; }
 html .programme-hero p { color: #d7e2f0; }
 .programme-hero .kicker { color: #ffbb83; }
-.programme-hero > .wrap { width: 100%; max-width: 1000px; }
+.programme-hero > .wrap { width: 100%; max-width: 1120px; }
 .programme-hero .breadcrumb { justify-content: center; }
 .programme-hero h1, .programme-hero p { margin-inline: auto; }
 .programme-story-heading h2 { color: #fff; font: 800 clamp(2.25rem, 5vw, 4rem)/1.1 Outfit, sans-serif; margin: 20px 0; }
@@ -109,6 +111,7 @@ html .programme-hero p { color: #d7e2f0; }
 }
 @media (max-width: 800px) {
   :root { --site-header-height: 88px; }
+  .page-hero { --hero-peek: calc(108px + env(safe-area-inset-bottom, 0px)); }
   .hero .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero .hero-footer {
     padding-right: 84px;
@@ -124,8 +127,8 @@ html .programme-hero p { color: #d7e2f0; }
     gap: 20px;
   }
   :is(.study-materials-hero, .contact-hero) .banner-photo {
-    max-height: 26vh;
-    max-height: 26svh;
+    max-height: 30vh;
+    max-height: 30svh;
     border-radius: 14px;
   }
   .programme-schedule-cards { grid-template-columns: minmax(0, 1fr); }
