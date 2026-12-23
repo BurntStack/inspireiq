@@ -20,7 +20,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720
       else await expect.poll(() => hero.locator("img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
       const bounds = await hero.boundingBox();
       const header = await page.locator(".site-header").boundingBox();
-      const peek = route === "/" ? 0 : viewport.width <= 800
+      const peek = viewport.width <= 800
         ? Math.min(220, Math.max(160, viewport.height * 0.24))
         : Math.min(200, Math.max(120, viewport.height * 0.2));
       expect(bounds.height).toBeGreaterThanOrEqual(viewport.height - header.height - peek - 1);
@@ -29,10 +29,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720
       expect(heading.y).toBeGreaterThanOrEqual(bounds.y);
       expect(heading.y + heading.height).toBeLessThanOrEqual(bounds.y + bounds.height + 1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      // Inner pages expose the next section; Home still fills the viewport.
+      // Every page exposes the next section on normal-height screens.
       if (viewport.height >= 720) {
-        if (route === "/") expect(bounds.y + bounds.height).toBeCloseTo(viewport.height, 0);
-        else expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height - 120);
+        expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height - (route === "/" ? 64 : 120));
       }
     }
   });

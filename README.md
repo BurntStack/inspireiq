@@ -109,4 +109,4 @@ node node_modules/playwright/cli.js install firefox webkit
 node node_modules/playwright/cli.js test --config=playwright.cross-browser.config.js
 ```
 
-The viewport checks cover phones, tablets, laptops and landscape screens. Home keeps a full-screen hero; inner-page heroes leave space to reveal the next section. Heroes can grow on short screens to keep text readable. Admin tests simulate database and storage responses; they do not publish content or modify live enquiries. WebKit testing does not replace a final check on a physical iPhone or Mac.
+The viewport checks cover phones, tablets, laptops and landscape screens. All heroes, including Home, leave space to reveal the next section. Heroes can grow on short screens to keep text readable. Admin tests simulate database and storage responses; they do not publish content or modify live enquiries. WebKit testing does not replace a final check on a physical iPhone or Mac.
