@@ -64,6 +64,7 @@ export function Classes({ onEnquire, faqs = [] }) {
     <>
       <PageHero
         label="Classes"
+        className="classes-hero"
         title="Tuition Classes"
         intro="Support for Classes 3–10 and Intermediate, with clear batch timings and board information."
       />

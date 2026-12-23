@@ -49,6 +49,7 @@ html .page-hero { display: flex; align-items: center; padding-block: clamp(32px,
 .photo-banner h1 { overflow-wrap: break-word; }
 .photo-banner > .wrap { padding-block: 0; }
 .banner-photo { display: block; }
+.classes-hero .banner-photo { object-position: center top; }
 
 /* Show the complete photos beside the copy instead of cropping faces or artwork. */
 html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero, .programme-hero) {
