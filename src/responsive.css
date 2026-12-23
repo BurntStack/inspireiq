@@ -115,7 +115,6 @@ html[data-theme="dark"] .page-hero.photo-banner.background-banner {
 @media (min-width: 801px) {
   html .page-hero.photo-banner.background-banner.reviews-hero,
   html[data-theme="dark"] .page-hero.photo-banner.background-banner.reviews-hero {
-    min-height: max(var(--hero-height), 56.25vw);
     background-position: center, center;
     background-size: cover;
   }
