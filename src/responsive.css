@@ -117,6 +117,13 @@ html[data-theme="dark"] .page-hero.programme-hero.background-banner {
 .programme-hero.background-banner .breadcrumb { justify-content: flex-start; }
 .programme-hero.background-banner h1,
 .programme-hero.background-banner p { margin-inline: 0; }
+@media (min-width: 801px) {
+  html .page-hero.photo-banner.background-banner.reviews-hero,
+  html[data-theme="dark"] .page-hero.photo-banner.background-banner.reviews-hero {
+    background-position: center, right center;
+    background-size: cover, auto 105%;
+  }
+}
 html .page-hero.programme-hero,
 html[data-theme="dark"] .page-hero.programme-hero {
   background: #091d43;

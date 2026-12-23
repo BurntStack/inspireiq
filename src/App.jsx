@@ -179,6 +179,7 @@ export default function App() {
             element={
               <>
                 <PageHero
+                  className="reviews-hero"
                   title="Parent & Student Reviews"
                   label="Reviews"
                   intro="Read feedback from families and students, and find Inspire on Google."
