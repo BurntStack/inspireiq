@@ -20,14 +20,18 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720
       else await expect.poll(() => hero.locator("img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
       const bounds = await hero.boundingBox();
       const header = await page.locator(".site-header").boundingBox();
-      expect(bounds.height).toBeGreaterThanOrEqual(viewport.height - header.height - 1);
+      const peek = route === "/" ? 0 : Math.min(160, Math.max(96, viewport.height * 0.18));
+      expect(bounds.height).toBeGreaterThanOrEqual(viewport.height - header.height - peek - 1);
       expect(bounds.width).toBeLessThanOrEqual(viewport.width + 1);
       const heading = await hero.locator("h1").boundingBox();
       expect(heading.y).toBeGreaterThanOrEqual(bounds.y);
       expect(heading.y + heading.height).toBeLessThanOrEqual(bounds.y + bounds.height + 1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      // On normal-height screens the hero fits exactly into the initial viewport.
-      if (viewport.height >= 720) expect(bounds.y + bounds.height).toBeCloseTo(viewport.height, 0);
+      // Inner pages expose the next section; Home still fills the viewport.
+      if (viewport.height >= 720) {
+        if (route === "/") expect(bounds.y + bounds.height).toBeCloseTo(viewport.height, 0);
+        else expect(bounds.y + bounds.height).toBeLessThanOrEqual(viewport.height - 96);
+      }
     }
   });
 }
@@ -56,7 +60,7 @@ test("hero resizes when the latest-paper notice is dismissed", async ({ page }) 
   await page.route("**/rest/v1/site_content*", route => route.fulfill({ json: [{ id: "paper", kind: "paper", title: "New practice paper", published: true }] }));
   await page.goto("/reviews");
   await expect(page.locator(".paper-notice")).toBeVisible();
-  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(900);
+  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(740);
   await page.getByRole("button", { name: "Dismiss paper notice" }).click();
-  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(900);
+  await expect.poll(async () => { const b = await page.locator(".page-hero").boundingBox(); return Math.round(b.y + b.height); }).toBe(740);
 });

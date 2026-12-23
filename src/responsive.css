@@ -9,6 +9,17 @@
   :root { --hero-height: calc(100svh - var(--site-top-height)); }
 }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* Inner pages reveal the next section; Home keeps its full-screen hero. */
+.page-hero {
+  --hero-peek: clamp(96px, 18vh, 160px);
+  --hero-height: calc(100vh - var(--site-top-height) - var(--hero-peek));
+}
+@supports (height: 100svh) {
+  .page-hero {
+    --hero-peek: clamp(96px, 18svh, 160px);
+    --hero-height: calc(100svh - var(--site-top-height) - var(--hero-peek));
+  }
+}
 button, input, select, textarea { font: inherit; }
 main, .hero-copy, .photo-banner > .wrap { min-width: 0; }
 html .hero,
@@ -70,7 +81,18 @@ html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero) {
   object-fit: contain;
   border-radius: 20px;
 }
-.programme-hero { justify-content: center; text-align: center; }
+html .page-hero.programme-hero,
+html[data-theme="dark"] .page-hero.programme-hero {
+  background: #091d43;
+  color: #fff;
+  justify-content: center;
+  text-align: center;
+}
+.programme-hero h1,
+.programme-hero .breadcrumb,
+.programme-hero .breadcrumb a { color: #fff; }
+html .programme-hero p { color: #d7e2f0; }
+.programme-hero .kicker { color: #ffbb83; }
 .programme-hero > .wrap { width: 100%; max-width: 1000px; }
 .programme-hero .breadcrumb { justify-content: center; }
 .programme-hero h1, .programme-hero p { margin-inline: auto; }
@@ -98,12 +120,12 @@ html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero) {
   html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero) {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    padding: 32px 20px;
-    gap: 24px;
+    padding: 24px 20px;
+    gap: 20px;
   }
   :is(.study-materials-hero, .contact-hero) .banner-photo {
-    max-height: 38vh;
-    max-height: 38svh;
+    max-height: 26vh;
+    max-height: 26svh;
     border-radius: 14px;
   }
   .programme-schedule-cards { grid-template-columns: minmax(0, 1fr); }
