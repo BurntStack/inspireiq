@@ -182,7 +182,6 @@ export function PageHero({ title, intro, label, className = "", headingLevel = 1
   const photos = {
     "/why-inspire": "why-parents-classroom.jpg",
     "/classes": "classroom-mentor.jpg",
-    "/results": "small-group-learning.jpg",
     "/study-materials": "study-materials-banner.jpg",
     "/reviews": "reviews-learning.jpeg",
     "/gallery": "gallery/classroom.jpg",

@@ -52,16 +52,16 @@ html .page-hero { display: flex; align-items: center; padding-block: clamp(32px,
 .classes-hero .banner-photo { object-position: center top; }
 
 /* Show the complete photos beside the copy instead of cropping faces or artwork. */
-html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero, .programme-hero) {
+html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero) {
   min-height: var(--hero-height);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: clamp(24px, 4vw, 64px);
   padding: var(--hero-padding) max(24px, calc((100% - 1320px) / 2));
 }
-:is(.study-materials-hero, .contact-hero, .programme-hero)::after { display: none; }
-:is(.study-materials-hero, .contact-hero, .programme-hero) > .wrap { order: 0; padding: 0; }
-:is(.study-materials-hero, .contact-hero, .programme-hero) .banner-photo {
+:is(.study-materials-hero, .contact-hero)::after { display: none; }
+:is(.study-materials-hero, .contact-hero) > .wrap { order: 0; padding: 0; }
+:is(.study-materials-hero, .contact-hero) .banner-photo {
   position: static;
   order: 1;
   width: 100%;
@@ -70,6 +70,10 @@ html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero, .programme
   object-fit: contain;
   border-radius: 20px;
 }
+.programme-hero { justify-content: center; text-align: center; }
+.programme-hero > .wrap { width: 100%; max-width: 1000px; }
+.programme-hero .breadcrumb { justify-content: center; }
+.programme-hero h1, .programme-hero p { margin-inline: auto; }
 .programme-story-heading h2 { color: #fff; font: 800 clamp(2.25rem, 5vw, 4rem)/1.1 Outfit, sans-serif; margin: 20px 0; }
 .programme-story-heading h2 em { color: #ffad66; }
 .programme-schedule-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -91,13 +95,13 @@ html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero, .programme
   .hero .hero-footer > span { max-width: none; flex: 1; font-size: .65rem; }
   .hero-photo-options { flex-shrink: 0; }
   .hero h1 { font-size: clamp(2.25rem, 8vw, 3.5rem); }
-  html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero, .programme-hero) {
+  html .page-hero.photo-banner:is(.study-materials-hero, .contact-hero) {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
     padding: 32px 20px;
     gap: 24px;
   }
-  :is(.study-materials-hero, .contact-hero, .programme-hero) .banner-photo {
+  :is(.study-materials-hero, .contact-hero) .banner-photo {
     max-height: 38vh;
     max-height: 38svh;
     border-radius: 14px;

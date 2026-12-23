@@ -16,7 +16,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1280, height: 720
       await page.evaluate(() => document.fonts.ready);
       const hero = page.locator("main > section").first();
       await expect(hero.locator("h1")).toBeVisible();
-      await expect.poll(() => hero.locator("img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+      if (route === "/results") await expect(hero.locator("img")).toHaveCount(0);
+      else await expect.poll(() => hero.locator("img").first().evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
       const bounds = await hero.boundingBox();
       const header = await page.locator(".site-header").boundingBox();
       expect(bounds.height).toBeGreaterThanOrEqual(viewport.height - header.height - 1);
