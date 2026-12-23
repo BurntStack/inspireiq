@@ -5,7 +5,7 @@ const methods = [
   ["Learning Question & Answers", "Explanation of Q&A if not understood", "Chapter-end test after every lesson", "Written & Oral Tests (Compulsory)"],
 ];
 const chapters = [
-  { number: "01", label: "Method of Explanation", title: "#Metho1", points: methods[0], ordered: true },
+  { number: "01", label: "Method of Explanation", title: "#Method-1", points: methods[0], ordered: true },
   { number: "02", label: "Method of Explanation", title: "#Method-2", points: methods[1], ordered: true },
   { number: "03", label: "Inspire Programme", title: "Benefits of the Programme", points: ["Improves time management skills.", "Enhances writing ability.", "Boosts speed and retention during revision.", "Builds exam-writing habit.", "Helps overcome exam fear."] },
   { number: "04", label: "Class Timings", title: "Languages (Friday & Saturday)", text: "English, Hindi, and Telugu – Focus on reading, learning, and writing practice skills.", points: ["Monday to Friday:6:00 PM – 8:30 PM", "Saturday: 5:00 PM – 7:00 PM"] },

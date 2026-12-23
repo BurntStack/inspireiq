@@ -187,7 +187,6 @@ export function PageHero({ title, intro, label, className = "", headingLevel = 1
     "/gallery": "gallery/classroom.jpg",
     "/contact": "contact-children.jpeg",
     "/faq": "gallery/study-activities.jpg",
-    "/results": "inspire-study-session.jpg",
   };
   const photo = photos[pathname];
   const inlinePhoto = pathname === "/study-materials" || pathname === "/contact";
