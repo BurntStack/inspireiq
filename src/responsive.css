@@ -134,12 +134,12 @@ html .programme-hero p { color: #d7e2f0; }
 .programme-hero > .wrap { width: 100%; max-width: 1120px; }
 .programme-hero .breadcrumb { justify-content: center; }
 .programme-hero h1, .programme-hero p { margin-inline: auto; }
-.programme-story-heading h2 { color: #fff; font: 800 clamp(2.25rem, 5vw, 4rem)/1.1 Outfit, sans-serif; margin: 20px 0; }
-.programme-story-heading h2 em { color: #ffad66; }
+.programme-story-heading h2 { color: #172b47; font: 800 clamp(2.25rem, 5vw, 4rem)/1.1 Outfit, sans-serif; margin: 20px 0; }
+.programme-story-heading h2 em { color: #a94d08; }
 .programme-schedule-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.programme-schedule-cards article { padding: 24px; border: 1px solid #ffffff40; border-radius: 16px; background: #ffffff0a; }
-.programme-schedule-cards h3 { margin: 0 0 12px; color: #ffb270; }
-.programme-schedule-cards p { margin: 0 0 8px; color: #d3e0f0; }
+.programme-schedule-cards article { padding: 24px; border: 1px solid #e8d5c3; border-radius: 16px; background: #fffaf2; }
+.programme-schedule-cards h3 { margin: 0 0 12px; color: #a94d08; }
+.programme-schedule-cards p { margin: 0 0 8px; color: #45546a; }
 .programme-schedule-cards strong { line-height: 1.5; }
 .site-header nav { max-height: calc(100vh - var(--site-header-height)); max-height: calc(100dvh - var(--site-header-height)); }
 @media (max-width: 1250px) {
